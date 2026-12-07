@@ -1,0 +1,26 @@
+#!/bin/sh
+# A command in Go's image, in the directory it's called from:
+# `docker/bin/golang go test ./...`. make runs its steps this way when Go
+# isn't installed, so Docker is all a machine needs. Keep the image in step
+# with go.mod.
+set -eu
+root=$(cd "$(dirname "$0")/../.." && pwd -P)
+here=$(pwd -P)
+case "$here/" in
+  "$root"/*) workdir=/src${here#"$root"} ;;
+  *) workdir=/src ;;
+esac
+
+# Go's caches, kept between runs, on a volume over the image's /tmp, whose
+# mode it takes when new, so whoever runs this can write to it. Creating it
+# again does nothing.
+docker volume create fayse-licensekey-go-cache >/dev/null
+
+# A terminal only when there is one, so pipes and scripts work too.
+tty=
+[ -t 0 ] && [ -t 1 ] && tty=-it
+exec docker run --rm $tty --memory 3g --memory-swap 3g --user "$(id -u):$(id -g)" \
+  -v "$root:/src" -v fayse-licensekey-go-cache:/tmp -w "$workdir" \
+  -e HOME=/tmp -e GOCACHE=/tmp/go-build -e GOMODCACHE=/tmp/go-mod -e GOLANGCI_LINT_CACHE=/tmp/lint \
+  -e GOTOOLCHAIN=local -e CGO_ENABLED=0 \
+  golang:1.27.3-trixie@sha256:af1bfc2614ebb1dbd31af514b78740fd678850e76498762b425ecee4c5c6ea80 "$@"
