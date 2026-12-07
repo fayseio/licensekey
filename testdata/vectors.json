@@ -1,0 +1,158 @@
+{
+  "keys": {
+    "test-1": "1c822ccc1a9dd27e0140375ef8073b9b77c52a175dac05c5abaac2628dcc8b1b",
+    "test-2": "7c45c76622b8fd22614a0ff59ec6c442ca0623de37f07a2e4385b94fa17c3c3f"
+  },
+  "cases": [
+    {
+      "name": "valid",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_valid",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2027-12-01T00:00:00Z",
+        "offline": false
+      }
+    },
+    {
+      "name": "valid, without its display prefix",
+      "key": "v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_valid",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2027-12-01T00:00:00Z",
+        "offline": false
+      }
+    },
+    {
+      "name": "offline",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY19vZmZsaW5lIiwibGljZW5zZWUiOiJBY21lIEdtYkgiLCJlZGl0aW9uIjoicHJvIiwic2VydmVyIjoic3J2X3ZlY3RvcnN2ZWN0b3JzdmVjdG9yc3ZlYyIsInN1cHBvcnQiOiJlbWFpbCIsImlzc3VlZCI6IjIwMjYtMTItMDFUMDA6MDA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMTItMDFUMDA6MDA6MDBaIiwib2ZmbGluZSI6dHJ1ZX2qiJLRp-nAXlog-0WxdQ4dZ7fN3CAbc5IA6awz0mSvcftrC1QOkvL9KCxEqKpKUqiNdOPs0CIRdOzL4EmG_98H.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_offline",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2027-12-01T00:00:00Z",
+        "offline": true
+      }
+    },
+    {
+      "name": "signed with the next key",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY19uZXh0IiwibGljZW5zZWUiOiJBY21lIEdtYkgiLCJlZGl0aW9uIjoicHJvIiwic2VydmVyIjoic3J2X3ZlY3RvcnN2ZWN0b3JzdmVjdG9yc3ZlYyIsInN1cHBvcnQiOiJlbWFpbCIsImlzc3VlZCI6IjIwMjYtMTItMDFUMDA6MDA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMTItMDFUMDA6MDA6MDBaIiwib2ZmbGluZSI6ZmFsc2V9LU9QX9uxwvX3cphDx3l9CCs8_CFqOP8p-fk9rvrR0ey4-YKTWrXFWCHmJnW1GHpD-v4FD8brUWPTqY2kkss6Dw.eyJraWQiOiJ0ZXN0LTIifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_next",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2027-12-01T00:00:00Z",
+        "offline": false
+      }
+    },
+    {
+      "name": "expired",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY19leHBpcmVkIiwibGljZW5zZWUiOiJBY21lIEdtYkgiLCJlZGl0aW9uIjoicHJvIiwic2VydmVyIjoic3J2X3ZlY3RvcnN2ZWN0b3JzdmVjdG9yc3ZlYyIsInN1cHBvcnQiOiJlbWFpbCIsImlzc3VlZCI6IjIwMjYtMTItMDFUMDA6MDA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMDEtMDFUMDA6MDA6MDBaIiwib2ZmbGluZSI6ZmFsc2V9a822bBXy4taUF1lP77tmlPFjwbR32uepUHqHXEtwXu4FV8QwwW8fXrasKatjAO9UEiQbIj1Dm7sEmYF7GUn0Dg.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "expired"
+    },
+    {
+      "name": "for another server",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_anotheranotheranotheran",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "wrong-server"
+    },
+    {
+      "name": "tampered",
+      "key": "FYS-PRO-v4.public.dyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "signature"
+    },
+    {
+      "name": "signed by a key no one trusts",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY191bnRydXN0ZWQiLCJsaWNlbnNlZSI6IkFjbWUgR21iSCIsImVkaXRpb24iOiJwcm8iLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwic3VwcG9ydCI6ImVtYWlsIiwiaXNzdWVkIjoiMjAyNi0xMi0wMVQwMDowMDowMFoiLCJleHBpcmVzIjoiMjAyNy0xMi0wMVQwMDowMDowMFoiLCJvZmZsaW5lIjpmYWxzZX0zHrWJk84chqP5Blcow1Vau38jBZxB24XGaJzw7_2QxhHch3Swa2jDYkl78MwPQcVB_cAc6mJVjMGhNj0hkVIP.eyJraWQiOiJ0ZXN0LTkifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "unknown-key"
+    },
+    {
+      "name": "a field this version doesn't know",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY19tb3JlIiwibGljZW5zZWUiOiJBY21lIEdtYkgiLCJlZGl0aW9uIjoicHJvIiwic2VydmVyIjoic3J2X3ZlY3RvcnN2ZWN0b3JzdmVjdG9yc3ZlYyIsInN1cHBvcnQiOiJlbWFpbCIsImlzc3VlZCI6IjIwMjYtMTItMDFUMDA6MDA6MDBaIiwiZXhwaXJlcyI6IjIwMjctMTItMDFUMDA6MDA6MDBaIiwib2ZmbGluZSI6ZmFsc2UsIm5vZGVzIjozfRJ1uEkLIQqrUAy30284HOOwVOC--w2axFazhneXnJ710B2HvS1-py0MCNUl63Kg1SRDy085FNyj6q3SmT_YlAk.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_more",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2027-12-01T00:00:00Z",
+        "offline": false
+      }
+    },
+    {
+      "name": "a field missing, which gets its default",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY19sZXNzIiwibGljZW5zZWUiOiJBY21lIEdtYkgiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwiaXNzdWVkIjoiMjAyNi0xMi0wMVQwMDowMDowMFoiLCJleHBpcmVzIjoiMjAyNy0xMi0wMVQwMDowMDowMFoifSxjSagBQmjMkDNa4il7rBMkNYGeVsoi9QjUzzp11PtZhokYqsXHdivZ0iw2Rp_Qy75DHed_ZvZdCiaVdAQspwM.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_less",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2027-12-01T00:00:00Z",
+        "offline": false
+      }
+    },
+    {
+      "name": "a newer major version",
+      "key": "FYS-PRO-v4.public.eyJ2IjoyLCJpZCI6ImxpY192MiIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJleHBpcmVzIjoiMjAyNy0xMi0wMVQwMDowMDowMFoifSa_Bjo4nU9GTrKjdJqDVXrTE4E3A2i8U4Zs9tqsy0Oeo7_SSEMyNzkRp53g7L_8dsK58sqSte7voN-7EraK1gU.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "newer-format"
+    },
+    {
+      "name": "not a key",
+      "key": "FYS-PRO-hello",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "malformed"
+    }
+  ]
+}
