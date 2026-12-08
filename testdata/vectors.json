@@ -153,6 +153,300 @@
       "server": "srv_vectorsvectorsvectorsvec",
       "now": "2027-03-01T00:00:00Z",
       "error": "malformed"
+    },
+    {
+      "name": "a check's answer given as a key",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2027-03-01T00:00:00Z",
+      "error": "signature"
+    }
+  ],
+  "answers": [
+    {
+      "name": "valid",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "renewed, with a new key",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJyZW5ld2VkIiwibGljZW5zZSI6ImxpY192YWxpZCIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJub25jZSI6ImJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTgiLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJrZXkiOiJGWVMtUFJPLXY0LnB1YmxpYy5leUoySWpveExDSnBaQ0k2SW14cFkxOTJZV3hwWkNJc0lteHBZMlZ1YzJWbElqb2lRV050WlNCSGJXSklJaXdpWldScGRHbHZiaUk2SW5CeWJ5SXNJbk5sY25abGNpSTZJbk55ZGw5MlpXTjBiM0p6ZG1WamRHOXljM1psWTNSdmNuTjJaV01pTENKemRYQndiM0owSWpvaVpXMWhhV3dpTENKcGMzTjFaV1FpT2lJeU1ESTJMVEV5TFRBeFZEQXdPakF3T2pBd1dpSXNJbVY0Y0dseVpYTWlPaUl5TURJM0xURXlMVEF4VkRBd09qQXdPakF3V2lJc0ltOW1abXhwYm1VaU9tWmhiSE5sZmI4Uk9vT3hrQzZpTjFPeThfekc0MkN5S3RwR2NZSGh2VlUzT3BaZ2ZXZ0dJTks3OUFoWWhmQXowODdLeVhsTXIzTF9JeGpTLXJYeUpERGszMV8xU2djLmV5SnJhV1FpT2lKMFpYTjBMVEVpZlEifca8qpL45YGU9zduhGaH2uRS7pu1-wf96cDVcOsqIJTqeAitSIPaOLk8qezlBqYmGcVg5FykEGVZzD7fFHeMPQ4.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "renewed",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ"
+      }
+    },
+    {
+      "name": "revoked",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJyZXZva2VkIiwibGljZW5zZSI6ImxpY192YWxpZCIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJub25jZSI6ImJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTgiLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifdrcqlRU0ZP7qpI-XzPnlBnPRRlGprYat1lmSUu7DMr7dxrUfnrP1AMfiiSsUkVoTAVUAQdSCj8ZeyFux1HNkQI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "revoked",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "signed with the next key",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn2lzVdI6pbxh7kcebX5S8cUs7asHlUNBh5Cg0dUL4Bvtr3D81i7VZsF2vy1n_lL6MTF4QtLKcPzFPI5_nattoYP.eyJraWQiOiJ0ZXN0LTIifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "a status this version doesn't know, returned as it is",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJtb3ZlZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn2pe1my3wg1ZGjSQwbJOv8SNQ3kWYnnHJyOOFjEr0Xed7AAY40ay79v3CZlvtfLjijQ2o-yQsowiaj4UNb2K8AP.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "moved",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "a field this version doesn't know",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiaW5zdGFsbElkIjoiaW5zXzEifVEsLuZdzFB2HUZgr9N6HIvN18QeuZxEnDaRl5i2O53WikUuVhNCeP981UlZIdCfWZ1Ou9nwQBd7XkuBgY4GtQo.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "the clocks 5 minutes apart",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:05:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "answered 6 minutes ago",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:06:00Z",
+      "error": "stale"
+    },
+    {
+      "name": "answered 6 minutes ahead of the server's clock",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-02-28T23:54:00Z",
+      "error": "stale"
+    },
+    {
+      "name": "for another request",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "YW5vdGhlci1yZXF1ZXN0"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "wrong-nonce"
+    },
+    {
+      "name": "for another server",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_anotheranotheranotheran",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "wrong-server"
+    },
+    {
+      "name": "for another license",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_another",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "wrong-license"
+    },
+    {
+      "name": "tampered",
+      "answer": "v4.public.dyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn0rdTDtueQj4IABL_gBsBmQrPLUB6Vc0x7adBUMj-InVhUO0BHXsC4XS6-5tdjLza5AULlVoSvHhBXn_sm4MLgI.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "signature"
+    },
+    {
+      "name": "signed by a key no one trusts",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn2LkEyERa3vK9RHOD-Kbx1bYMLUGVUKJc4wCqoMbY8vJUEmpLNaiQDoDKvNy-_BgsXIvt8EGCIkYe0QE0xwcjEF.eyJraWQiOiJ0ZXN0LTkifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "unknown-key"
+    },
+    {
+      "name": "a license key's token given as an answer",
+      "answer": "v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "signature"
+    },
+    {
+      "name": "a license key given as an answer",
+      "answer": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "malformed"
+    },
+    {
+      "name": "renewed without a key",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJyZW5ld2VkIiwibGljZW5zZSI6ImxpY192YWxpZCIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJub25jZSI6ImJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTgiLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoifVGV4e6Giz7azjhgg-ep59KT-ILNK4zlbLz-to5rdPu6tXywwI2sGyBGghdHy0R0lyDbLr2t7GmbJa63G8n_IA0.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "malformed"
+    },
+    {
+      "name": "a newer major version",
+      "answer": "v4.public.eyJ2IjoyLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn060XFUjRIHshJziIwUeq4KefPMKq6Tzg9HlW3eQG2F-eBWLvSkaHhYWo9VaBBzRgdmbH2Jw9Up3xXSvv2VcPMA.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "newer-format"
+    },
+    {
+      "name": "not an answer",
+      "answer": "hello",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "malformed"
     }
   ]
 }
