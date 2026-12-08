@@ -37,11 +37,11 @@ func TestPASETOsOwnV4PublicVectorWithAnImplicitAssertion(t *testing.T) {
 		t.Errorf("token\n%s, %v\nwant\n%s", got, err, want)
 	}
 	trusted := []PublicKey{signer.Public()}
-	if p, err := verify(want, trusted, implicit); err != nil || string(p) != string(payload) {
-		t.Errorf("verified %q, %v", p, err)
+	if p, by, err := verify(want, trusted, implicit); err != nil || string(p) != string(payload) || by != signer.ID {
+		t.Errorf("verified %q, by %q, %v", p, by, err)
 	}
 	// Without its implicit assertion, it doesn't verify.
-	if _, err := verify(want, trusted, nil); !errors.Is(err, ErrSignature) {
+	if _, _, err := verify(want, trusted, nil); !errors.Is(err, ErrSignature) {
 		t.Errorf("without the assertion: %v", err)
 	}
 }

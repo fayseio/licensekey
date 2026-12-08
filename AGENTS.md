@@ -9,7 +9,7 @@ A key is a PASETO v4.public token: a versioned JSON payload, signed with Ed25519
 | Path | Holds |
 | --- | --- |
 | `licensekey.go` | The key's format: `Encode`, `Decode` and `License.Check` |
-| `check.go` | The license check's: `CheckRequest`, `NewNonce`, `CheckResponse`, and the signed `Answer`, with `EncodeAnswer`, `DecodeAnswer` and `Answer.Check` |
+| `check.go` | The license check's: `CheckRequest`, `NewNonce`, `CheckResponse`, and the signed `Answer`, with `EncodeAnswer`, `DecodeAnswer` and `Answer.Check`, and the signing keys to stop trusting, `Answer.Distrust`, of which a server takes only those older than the answer's signer, `Answer.Distrusts` (FAYS-570) |
 | `testkeys/` | The keys that sign licenses for tests and development servers. Their private halves are public, here, so a release build of Fayse trusts neither. |
 | `testdata/vectors.json` | Keys and check answers this package made, and what a verifier must make of each. Consumers check themselves against it. |
 

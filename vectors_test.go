@@ -9,6 +9,9 @@ import (
 	"flag"
 	"os"
 	"path/filepath"
+	"reflect"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -26,8 +29,12 @@ var update = flag.Bool("update", false, "write testdata/vectors.json again")
 
 type vectors struct {
 	// Keys are the public keys a verifier trusts, by ID, in hex.
-	Keys  map[string]string `json:"keys"`
-	Cases []vector          `json:"cases"`
+	Keys map[string]string `json:"keys"`
+	// Order is the keys' IDs in the order the verifier trusts them, oldest
+	// first, as a build lists them: an answer's list of keys to stop
+	// trusting is read against it (FAYS-570).
+	Order []string `json:"order"`
+	Cases []vector `json:"cases"`
 	// Answers are the license check's (FAYS-565).
 	Answers []answerVector `json:"answers"`
 }
@@ -45,6 +52,10 @@ type answerVector struct {
 	// wrong-license or stale.
 	Error  string             `json:"error"`
 	Result *licensekey.Answer `json:"result,omitempty"`
+	// SignedBy is the key that signed an answer that's taken, and Distrusts
+	// the keys a verifier stops trusting from its list (FAYS-570).
+	SignedBy  string   `json:"signedBy,omitempty"`
+	Distrusts []string `json:"distrusts,omitempty"`
 }
 
 type vector struct {
@@ -57,6 +68,8 @@ type vector struct {
 	// unknown-key, signature, newer-format, expired or wrong-server.
 	Error   string              `json:"error"`
 	License *licensekey.License `json:"license,omitempty"`
+	// SignedBy is the key that signed a key that's taken (FAYS-570).
+	SignedBy string `json:"signedBy,omitempty"`
 }
 
 var errorNames = map[error]string{
@@ -88,6 +101,18 @@ func license(id string) licensekey.License {
 		ID: id, Licensee: "Acme GmbH", Edition: "pro", Server: server, Support: "email",
 		Issued: issued, Expires: issued.AddDate(1, 0, 0),
 	}
+}
+
+// third is a third trusted key, newer than testkeys' two, so the vectors
+// show a list read against more than two keys (FAYS-570).
+func third() licensekey.KeySigner {
+	seed := sha256.Sum256([]byte("fayse license third test key"))
+	return licensekey.KeySigner{ID: "test-3", Key: ed25519.NewKeyFromSeed(seed[:])}
+}
+
+// trustedThree is testkeys' two keys and third, oldest first.
+func trustedThree() []licensekey.PublicKey {
+	return append(testkeys.Public(), third().Public())
 }
 
 // untrusted is a key no verifier trusts.
@@ -124,14 +149,15 @@ func makeVectors(t *testing.T) vectors {
 
 	answers := makeAnswers(t, valid)
 
-	keys := map[string]string{}
-	for _, k := range testkeys.Public() {
+	keys, order := map[string]string{}, []string{}
+	for _, k := range trustedThree() {
 		keys[k.ID] = hex.EncodeToString(k.Key)
+		order = append(order, k.ID)
 	}
 	at := func(name, key, srv, want string) vector {
 		return vector{Name: name, Key: key, Server: srv, Now: now, Error: want}
 	}
-	return vectors{Keys: keys, Cases: []vector{
+	return vectors{Keys: keys, Order: order, Cases: []vector{
 		at("valid", valid, server, ""),
 		at("valid, without its display prefix", strings.TrimPrefix(valid, licensekey.Prefix), server, ""),
 		at("offline", enc(offline, testkeys.Current), server, ""),
@@ -192,17 +218,43 @@ func makeAnswers(t *testing.T, valid string) []answerVector {
 		at("renewed without a key", enc(says(licensekey.Renewed), testkeys.Current), req, soon, "malformed"),
 		at("a newer major version", raw(`{"v":2,"status":"valid",`+fields+`}`), req, soon, "newer-format"),
 		at("not an answer", "hello", req, soon, "malformed"),
+		// The keys to stop trusting (FAYS-570): only those older than the
+		// answer's signer are taken.
+		at("stop trusting the current key, signed with the next", enc(distrusting(testkeys.Current.ID), testkeys.Next), req, soon, ""),
+		at("stop trusting the next key, signed with the current: newer, so left out", enc(distrusting(testkeys.Next.ID), testkeys.Current), req, soon, ""),
+		at("stop trusting a key no one trusts: left out", enc(distrusting("test-9"), testkeys.Next), req, soon, ""),
+		at("stop trusting both older keys, signed with a third", enc(distrusting(testkeys.Current.ID, testkeys.Next.ID), third()), req, soon, ""),
+		at("a list at its limits: 16 IDs, one of 64 characters", enc(distrusting(atItsLimits()...), third()), req, soon, ""),
+		at("a list of keys that aren't key IDs", raw(`{"v":1,"status":"valid",`+fields+`,"distrust":["test 1"]}`), req, soon, "malformed"),
 	}
+}
+
+// atItsLimits is a list of keys to stop trusting as long as it may be,
+// MaxDistrust IDs, the last 64 characters long, the most an ID may be, and
+// the first test-1, which a verifier takes from an answer the third key signs.
+func atItsLimits() []string {
+	ids := []string{testkeys.Current.ID}
+	for len(ids) < licensekey.MaxDistrust-1 {
+		ids = append(ids, "retired-"+strconv.Itoa(len(ids)))
+	}
+	return append(ids, strings.Repeat("k", 64))
+}
+
+// distrusting is a valid answer that lists ids to stop trusting.
+func distrusting(ids ...string) licensekey.Answer {
+	a := says(licensekey.Valid)
+	a.Distrust = ids
+	return a
 }
 
 // check is what a verifier makes of each vector's key.
 func check(t *testing.T, v vectors) {
 	t.Helper()
 	var trusted []licensekey.PublicKey
-	for id, h := range v.Keys {
-		k, err := hex.DecodeString(h)
-		if err != nil {
-			t.Fatal(err)
+	for _, id := range v.Order {
+		k, err := hex.DecodeString(v.Keys[id])
+		if err != nil || len(k) == 0 {
+			t.Fatalf("key %s: %v", id, err)
 		}
 		trusted = append(trusted, licensekey.PublicKey{ID: id, Key: k})
 	}
@@ -216,7 +268,7 @@ func check(t *testing.T, v vectors) {
 			t.Errorf("%s: %q, want %q", c.Name, got, c.Error)
 		}
 		if err == nil {
-			c.License = &l
+			c.License, c.SignedBy = &l, l.SignedBy
 		}
 	}
 	for i := range v.Answers {
@@ -229,7 +281,7 @@ func check(t *testing.T, v vectors) {
 			t.Errorf("answer %s: %q, want %q", c.Name, got, c.Error)
 		}
 		if err == nil {
-			c.Result = &a
+			c.Result, c.SignedBy, c.Distrusts = &a, a.SignedBy, a.Distrusts(trusted)
 		}
 	}
 }
@@ -240,30 +292,44 @@ func TestVectors(t *testing.T) {
 		writeVectors(t, path)
 	}
 	v := readVectors(t, path)
-	licenses, answers := map[string]*licensekey.License{}, map[string]*licensekey.Answer{}
-	for _, c := range v.Cases {
-		licenses[c.Name] = c.License
-	}
-	for _, c := range v.Answers {
-		answers[c.Name] = c.Result
-	}
+	// What the file says, which check overwrites with what's made of it.
+	file := readVectors(t, path)
 	check(t, v)
-	for _, c := range v.Cases {
-		if !same(c.License, licenses[c.Name]) {
-			t.Errorf("%s: license %+v, the file says %+v", c.Name, c.License, licenses[c.Name])
+	for i, c := range v.Cases {
+		f := file.Cases[i]
+		if !sameLicense(c.License, f.License) || c.SignedBy != f.SignedBy {
+			t.Errorf("%s: %+v signed by %q, the file says %+v by %q", c.Name, c.License, c.SignedBy, f.License, f.SignedBy)
 		}
 	}
-	for _, c := range v.Answers {
-		if !same(c.Result, answers[c.Name]) {
-			t.Errorf("answer %s: %+v, the file says %+v", c.Name, c.Result, answers[c.Name])
+	for i, c := range v.Answers {
+		f := file.Answers[i]
+		if !sameAnswer(c.Result, f.Result) || c.SignedBy != f.SignedBy || !slices.Equal(c.Distrusts, f.Distrusts) {
+			t.Errorf("answer %s: %+v signed by %q, taking %q; the file says %+v by %q, taking %q",
+				c.Name, c.Result, c.SignedBy, c.Distrusts, f.Result, f.SignedBy, f.Distrusts)
 		}
 	}
 	isWhatThePackageMakes(t, v)
 }
 
-// same says whether two results are the same, both none or both equal.
-func same[T comparable](got, want *T) bool {
-	return (got == nil) == (want == nil) && (got == nil || *got == *want)
+// sameLicense says whether a key's license is the file's, which doesn't
+// carry who signed it: the vector's SignedBy does.
+func sameLicense(got, want *licensekey.License) bool {
+	if got == nil || want == nil {
+		return got == want
+	}
+	g := *got
+	g.SignedBy = want.SignedBy
+	return g == *want
+}
+
+// sameAnswer is sameLicense for an answer.
+func sameAnswer(got, want *licensekey.Answer) bool {
+	if got == nil || want == nil {
+		return got == want
+	}
+	g := *got
+	g.SignedBy = want.SignedBy
+	return reflect.DeepEqual(g, *want)
 }
 
 func writeVectors(t *testing.T, path string) {

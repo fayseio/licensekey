@@ -4,6 +4,8 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -61,8 +63,8 @@ func TestAnAnswerCarriesWhatTheCheckSaid(t *testing.T) {
 	renewed.Key = key
 	for _, a := range []licensekey.Answer{says(licensekey.Valid), renewed, says(licensekey.Revoked)} {
 		got, err := licensekey.DecodeAnswer(" "+encodeAnswer(t, a, testkeys.Current)+"\n", testkeys.Public())
-		a.Version = licensekey.AnswerVersion
-		if err != nil || got != a {
+		a.Version, a.SignedBy = licensekey.AnswerVersion, testkeys.Current.ID
+		if err != nil || !reflect.DeepEqual(got, a) {
 			t.Errorf("%s: decoded %+v, %v; want %+v", a.Status, got, err, a)
 		}
 		if err := got.Check(checkRequest(), now.Add(time.Minute)); err != nil {
@@ -186,5 +188,96 @@ func TestEachRequestHasANonceOfItsOwn(t *testing.T) {
 			t.Fatalf("nonce %q twice", n)
 		}
 		seen[n] = true
+	}
+}
+
+// An answer carries the IDs of the signing keys servers stop trusting, and a
+// server takes only those older than the key that signed it, in its keys'
+// order, current then next: so a stolen current key can't make servers stop
+// trusting the next (FAYS-570, decided by the user on 2026-12-08).
+func TestAnAnswerCarriesTheKeysToStopTrusting(t *testing.T) {
+	cur, next := testkeys.Current.ID, testkeys.Next.ID
+	for _, tc := range []struct {
+		name     string
+		signer   licensekey.KeySigner
+		distrust []string
+		want     []string
+	}{
+		{"the current key, by the next", testkeys.Next, []string{cur}, []string{cur}},
+		{"the next key, by the current: newer, so left out", testkeys.Current, []string{next}, nil},
+		{"the signer's own", testkeys.Next, []string{next}, nil},
+		{"a key the server doesn't trust", testkeys.Next, []string{"test-9", cur, cur}, []string{cur}},
+		{"none", testkeys.Next, nil, nil},
+	} {
+		a := says(licensekey.Valid)
+		a.Distrust = tc.distrust
+		got, err := licensekey.DecodeAnswer(encodeAnswer(t, a, tc.signer), testkeys.Public())
+		if err != nil || got.SignedBy != tc.signer.ID || !slices.Equal(got.Distrust, tc.distrust) {
+			t.Errorf("%s: decoded %+v, %v", tc.name, got, err)
+		}
+		if taken := got.Distrusts(testkeys.Public()); !slices.Equal(taken, tc.want) {
+			t.Errorf("%s: takes %q, want %q", tc.name, taken, tc.want)
+		}
+	}
+}
+
+// A list that isn't of key IDs is refused, written or read.
+func TestAMalformedListOfKeysIsRefused(t *testing.T) {
+	long := make([]string, licensekey.MaxDistrust+1)
+	for i := range long {
+		long[i] = "test-1"
+	}
+	for _, distrust := range [][]string{{""}, {"test 1"}, {"test/1"}, {strings.Repeat("k", 65)}, long} {
+		a := says(licensekey.Valid)
+		a.Distrust = distrust
+		if _, err := licensekey.EncodeAnswer(a, testkeys.Next); !errors.Is(err, licensekey.ErrDistrust) {
+			t.Errorf("%q: %v", distrust, err)
+		}
+	}
+	// At its limits, it's taken: the vector "a list of keys that aren't key
+	// IDs" checks a malformed one is refused as it's read.
+	a := says(licensekey.Valid)
+	a.Distrust = atItsLimits()
+	if got, err := licensekey.DecodeAnswer(encodeAnswer(t, a, testkeys.Next), testkeys.Public()); err != nil || len(got.Distrust) != licensekey.MaxDistrust {
+		t.Errorf("at its limits: %+v, %v", got, err)
+	}
+}
+
+// With three keys, a verifier takes every key older than the signer, and
+// only those.
+func TestAListIsReadAgainstEveryOlderKey(t *testing.T) {
+	cur, next, newest := testkeys.Current.ID, testkeys.Next.ID, third().ID
+	for _, tc := range []struct {
+		name     string
+		signer   licensekey.KeySigner
+		distrust []string
+		want     []string
+	}{
+		{"both older ones, by the newest", third(), []string{cur, next}, []string{cur, next}},
+		{"one older and one newer, by the middle one", testkeys.Next, []string{newest, cur}, []string{cur}},
+		{"any, by the oldest", testkeys.Current, []string{next, newest}, nil},
+	} {
+		a := says(licensekey.Valid)
+		a.Distrust = tc.distrust
+		got, err := licensekey.DecodeAnswer(encodeAnswer(t, a, tc.signer), trustedThree())
+		if err != nil {
+			t.Fatalf("%s: %v", tc.name, err)
+		}
+		if taken := got.Distrusts(trustedThree()); !slices.Equal(taken, tc.want) {
+			t.Errorf("%s: takes %q, want %q", tc.name, taken, tc.want)
+		}
+	}
+}
+
+// Decoding a key says which trusted key signed it.
+func TestAKeySaysWhichKeySignedIt(t *testing.T) {
+	for _, s := range []licensekey.KeySigner{testkeys.Current, testkeys.Next} {
+		key, err := licensekey.Encode(license("lic_valid"), s)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if l, err := licensekey.Decode(key, testkeys.Public()); err != nil || l.SignedBy != s.ID {
+			t.Errorf("%s: %+v, %v", s.ID, l, err)
+		}
 	}
 }
