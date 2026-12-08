@@ -1,0 +1,45 @@
+name: SonarQube
+
+# Analyses main on the SonarQube server after every push, with the unit tests'
+# coverage (FAYS-566). The server and its token are the repository's
+# SONAR_HOST_URL and SONAR_TOKEN secrets; what's analysed is in
+# sonar-project.properties. Community Build analyses only main, so pull
+# requests aren't scanned: ci.yml checks them.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One scan at a time. A push while one runs waits for it rather than
+# cancelling it, and of the pushes waiting, only the newest is scanned.
+concurrency:
+  group: sonarqube-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    # Community Build analyses one branch, main: a run started by hand on
+    # another branch would analyse that branch in main's place.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # The whole history, so blame dates each issue and new code is found.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+      # coverage/go.out, which the scan reads.
+      - name: make coverage
+        run: make coverage
+      # Pinned to a commit: it's a third party's, and it holds the token.
+      - uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # v8.1.0
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
