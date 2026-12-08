@@ -1,0 +1,107 @@
+# licensekey
+
+`github.com/fayseio/licensekey` is the one definition of a Fayse license key, and of the license check that Fayse Pro servers run. Fayse's server verifies keys with it, and Fayse's website issues them with it, so both always run the same code.
+
+It uses the Go standard library alone.
+
+```sh
+go get github.com/fayseio/licensekey@latest
+```
+
+## A license key
+
+A key is a [PASETO](https://paseto.io) `v4.public` token, written after the prefix `FYS-PRO-`:
+
+```
+FYS-PRO-v4.public.<payload and Ed25519 signature, base64url>.<footer, base64url>
+```
+
+- **The payload** is JSON, signed with Ed25519: `v` (the format's major version), `id`, `licensee`, `edition`, `server` (the one Server ID the key works on), `support`, `issued`, `expires` and `offline` (a key that never checks in: see below).
+- **The footer** names the key that signed it, as `{"kid":"…"}`, so a verifier knows which public key to check it with.
+- **The prefix** is only a hint for people. It says nothing about the edition: only a verified payload does. `Decode` takes a key with or without it, and ignores whitespace around it.
+
+```go
+package main
+
+import (
+	"errors"
+	"fmt"
+	"log"
+	"time"
+
+	"github.com/fayseio/licensekey"
+	"github.com/fayseio/licensekey/testkeys"
+)
+
+func main() {
+	// The public keys a verifier trusts, by ID. These are the test keys;
+	// a real verifier trusts the public halves of the keys that sign real
+	// licenses.
+	trusted := testkeys.Public()
+
+	// A license for one server, signed with the current test key.
+	now := time.Now()
+	key, err := licensekey.Encode(licensekey.License{
+		ID:       "lic_example",
+		Licensee: "Acme GmbH",
+		Server:   "srv_example",
+		Issued:   now,
+		Expires:  now.AddDate(1, 0, 0),
+	}, testkeys.Current)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	// Decode checks the signature and the format...
+	license, err := licensekey.Decode(key, trusted)
+	if err != nil {
+		log.Fatal(err)
+	}
+	// ...and Check whether it works on this server, today.
+	switch err := license.Check("srv_example", now); {
+	case errors.Is(err, licensekey.ErrExpired):
+		fmt.Println("expired")
+	case err != nil:
+		log.Fatal(err)
+	default:
+		fmt.Println(license.Licensee, license.Edition, license.Support)
+		// Acme GmbH pro email
+	}
+}
+```
+
+`Decode` returns `ErrMalformed`, `ErrUnknownKey`, `ErrSignature` or `ErrNewerFormat`; `Check` returns `ErrWrongServer` or `ErrExpired`. A `Signer` can be a `KeySigner`, an Ed25519 private key held in memory, or a key-management service that holds one.
+
+## The license check
+
+The license check is how a Pro server, unless its key is `offline`, confirms its license with Fayse's website. It sends a `CheckRequest`, as JSON, to `POST /v1/check`: its license's ID, its Server ID, its Fayse version and a nonce from `NewNonce`. The answer, in a `CheckResponse`, is a token signed by the same key that signs licenses:
+
+- it's a PASETO `v4.public` token too, without a prefix, and signed with an implicit assertion of its own, so a key can't be passed off as an answer, nor an answer as a key;
+- `DecodeAnswer` verifies it, and returns an `Answer`: its `Status` is `valid`, `renewed` (with a fresh `Key`) or `revoked`. A status this version doesn't know is returned as it is, so a later one isn't refused; a server can't act on it, so it counts it as a check that failed, never as a license that holds;
+- `Answer.Check` then makes sure it answers this request: the same nonce, server and license, and a time within five minutes (`MaxAge`) of the server's clock. Otherwise it returns `ErrWrongNonce`, `ErrWrongServer`, `ErrWrongLicense` or `ErrStale`.
+
+An answer's errors speak of the answer, not of a key, so `ErrMalformed`, `ErrUnknownKey`, `ErrSignature`, `ErrNewerFormat` and `ErrWrongServer` come wrapped: test for them with `errors.Is`, not `==`.
+
+## The format doesn't break
+
+Keys are sold, so a key made today must verify with every later version of this package, and a key made later must not be misread by an older one:
+
+- a verifier ignores fields it doesn't know;
+- it refuses only a newer major version, with `ErrNewerFormat`;
+- a field a key doesn't carry gets its default: `edition` is `pro`, and `support` is `email`.
+
+An answer's format grows the same way.
+
+## Test keys and test vectors
+
+- **`testkeys`** holds two keys for tests and development servers, `testkeys.Current` (`test-1`) and `testkeys.Next` (`test-2`). They're made from fixed seeds, so their private halves are public. A release build of Fayse trusts neither.
+- **`testdata/vectors.json`** has keys and answers this package made, and what a verifier must make of each. An implementation in another language can check itself against it:
+    - `keys`: the trusted public keys, by ID, in hex;
+    - `cases`: a key, the server and time to check it at, and either the license it grants or the error it gets;
+    - `answers`: an answer, the request and time to check it against, and either what it says or the error it gets.
+
+  The errors are named `malformed`, `unknown-key`, `signature`, `newer-format`, `wrong-server`, `expired`, `wrong-nonce`, `wrong-license` and `stale`.
+
+## License
+
+[Elastic License 2.0](LICENSE).

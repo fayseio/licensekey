@@ -17,6 +17,7 @@ A key is a PASETO v4.public token: a versioned JSON payload, signed with Ed25519
 
 - **The standard library alone:** the package imports nothing else, and a test fails if it does.
 - **The format can't change once keys are sold:** a verifier ignores fields it doesn't know, refuses only a newer major version, and gives a field a key doesn't carry its default. The answer's format grows the same way. A change to either writes `testdata/vectors.json` again (`make vectors`), and every key and answer already in the file must still verify as it did.
+- **Documents** live in Fayse's Pages, never here. The only exceptions are this file, `CLAUDE.md`, `LICENSE` and `README.md`. The README is for the module's users: pkg.go.dev shows it, so it links to nothing private (decided by the user on 2026-12-08, FAYS-569).
 - **No secret is ever here:** the real signing keys never enter this repository, or any other.
 - **Checks:** `make check` (formatting, `go.mod`, vet, lint and the tests) passes before a merge, and CI runs it on every pull request. Every target works with only Docker installed.
 - **SonarQube** analyses `main` after every push, with the tests' coverage, which `make coverage` writes (`.github/workflows/sonarqube.yml`, `sonar-project.properties`, FAYS-566). Community Build analyses only `main`, so pull requests aren't scanned. The server and its token are the repository's `SONAR_HOST_URL` and `SONAR_TOKEN` secrets.
