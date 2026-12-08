@@ -58,6 +58,10 @@ type License struct {
 	Expires time.Time `json:"expires"`
 	// Offline keys never check in (ADR 0006, decision 7).
 	Offline bool `json:"offline"`
+	// SignedBy is the ID of the trusted key that signed it, which Decode
+	// sets from its footer, so a server can tell a key signed by one it
+	// stopped trusting (FAYS-570). It isn't in the payload.
+	SignedBy string `json:"-"`
 }
 
 // The defaults of fields a key may not carry.
@@ -157,28 +161,29 @@ func sign(payload []byte, s Signer, implicit []byte) (string, error) {
 }
 
 // verify checks a token's signature, by one of the trusted keys and with
-// the implicit assertion it was signed with, and returns its payload.
-func verify(token string, trusted []PublicKey, implicit []byte) ([]byte, error) {
+// the implicit assertion it was signed with, and returns its payload and
+// the ID of the key that signed it.
+func verify(token string, trusted []PublicKey, implicit []byte) ([]byte, string, error) {
 	rest, ok := strings.CutPrefix(token, header)
 	if !ok {
-		return nil, ErrMalformed
+		return nil, "", ErrMalformed
 	}
 	body, rawFooter, ok := strings.Cut(rest, ".")
 	if !ok {
-		return nil, ErrMalformed
+		return nil, "", ErrMalformed
 	}
 	b64 := base64.RawURLEncoding
 	signed, err := b64.DecodeString(body)
 	if err != nil || len(signed) <= ed25519.SignatureSize {
-		return nil, ErrMalformed
+		return nil, "", ErrMalformed
 	}
 	f, err := b64.DecodeString(rawFooter)
 	if err != nil {
-		return nil, ErrMalformed
+		return nil, "", ErrMalformed
 	}
 	var foot footer
 	if err := json.Unmarshal(f, &foot); err != nil || foot.KeyID == "" {
-		return nil, ErrMalformed
+		return nil, "", ErrMalformed
 	}
 	var pub ed25519.PublicKey
 	for _, k := range trusted {
@@ -187,19 +192,19 @@ func verify(token string, trusted []PublicKey, implicit []byte) ([]byte, error) 
 		}
 	}
 	if len(pub) != ed25519.PublicKeySize {
-		return nil, ErrUnknownKey
+		return nil, "", ErrUnknownKey
 	}
 	payload, sig := signed[:len(signed)-ed25519.SignatureSize], signed[len(signed)-ed25519.SignatureSize:]
 	if !ed25519.Verify(pub, pae([]byte(header), payload, f, implicit), sig) {
-		return nil, ErrSignature
+		return nil, "", ErrSignature
 	}
-	return payload, nil
+	return payload, foot.KeyID, nil
 }
 
 // Decode verifies a key against the keys a server trusts, and returns what
 // it grants. It doesn't check the server or the dates: Check does.
 func Decode(key string, trusted []PublicKey) (License, error) {
-	payload, err := verify(strings.TrimPrefix(strings.TrimSpace(key), Prefix), trusted, nil)
+	payload, signedBy, err := verify(strings.TrimPrefix(strings.TrimSpace(key), Prefix), trusted, nil)
 	if err != nil {
 		return License{}, err
 	}
@@ -220,6 +225,7 @@ func Decode(key string, trusted []PublicKey) (License, error) {
 	if l.Support == "" {
 		l.Support = DefaultSupport
 	}
+	l.SignedBy = signedBy
 	return l, nil
 }
 

@@ -1,8 +1,14 @@
 {
   "keys": {
     "test-1": "1c822ccc1a9dd27e0140375ef8073b9b77c52a175dac05c5abaac2628dcc8b1b",
-    "test-2": "7c45c76622b8fd22614a0ff59ec6c442ca0623de37f07a2e4385b94fa17c3c3f"
+    "test-2": "7c45c76622b8fd22614a0ff59ec6c442ca0623de37f07a2e4385b94fa17c3c3f",
+    "test-3": "83c9bb4e48b9d2abf367f45cb6050de03ac84ec5969256786aededaea596823c"
   },
+  "order": [
+    "test-1",
+    "test-2",
+    "test-3"
+  ],
   "cases": [
     {
       "name": "valid",
@@ -20,7 +26,8 @@
         "issued": "2026-12-01T00:00:00Z",
         "expires": "2027-12-01T00:00:00Z",
         "offline": false
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "valid, without its display prefix",
@@ -38,7 +45,8 @@
         "issued": "2026-12-01T00:00:00Z",
         "expires": "2027-12-01T00:00:00Z",
         "offline": false
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "offline",
@@ -56,7 +64,8 @@
         "issued": "2026-12-01T00:00:00Z",
         "expires": "2027-12-01T00:00:00Z",
         "offline": true
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "signed with the next key",
@@ -74,7 +83,8 @@
         "issued": "2026-12-01T00:00:00Z",
         "expires": "2027-12-01T00:00:00Z",
         "offline": false
-      }
+      },
+      "signedBy": "test-2"
     },
     {
       "name": "expired",
@@ -120,7 +130,8 @@
         "issued": "2026-12-01T00:00:00Z",
         "expires": "2027-12-01T00:00:00Z",
         "offline": false
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "a field missing, which gets its default",
@@ -138,7 +149,8 @@
         "issued": "2026-12-01T00:00:00Z",
         "expires": "2027-12-01T00:00:00Z",
         "offline": false
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "a newer major version",
@@ -181,7 +193,8 @@
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z"
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "renewed, with a new key",
@@ -202,7 +215,8 @@
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z",
         "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ"
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "revoked",
@@ -222,7 +236,8 @@
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z"
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "signed with the next key",
@@ -242,7 +257,8 @@
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z"
-      }
+      },
+      "signedBy": "test-2"
     },
     {
       "name": "a status this version doesn't know, returned as it is",
@@ -262,7 +278,8 @@
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z"
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "a field this version doesn't know",
@@ -282,7 +299,8 @@
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z"
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "the clocks 5 minutes apart",
@@ -302,7 +320,8 @@
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
         "time": "2027-03-01T00:00:00Z"
-      }
+      },
+      "signedBy": "test-1"
     },
     {
       "name": "answered 6 minutes ago",
@@ -439,6 +458,164 @@
     {
       "name": "not an answer",
       "answer": "hello",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "malformed"
+    },
+    {
+      "name": "stop trusting the current key, signed with the next",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiZGlzdHJ1c3QiOlsidGVzdC0xIl192v0GVM8hrii8m1HxXI8cKd7ElnvnzEyqAA4Y7rjx0Su3utIaMbcL3-OxMaU7UK7xRrsc2uWfbHQP4_Mqs4q4Cg.eyJraWQiOiJ0ZXN0LTIifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "distrust": [
+          "test-1"
+        ]
+      },
+      "signedBy": "test-2",
+      "distrusts": [
+        "test-1"
+      ]
+    },
+    {
+      "name": "stop trusting the next key, signed with the current: newer, so left out",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiZGlzdHJ1c3QiOlsidGVzdC0yIl19l1p7UsldPds1E8hut2_C4Xunoh2tvQJ6NT7Kfzp1rtwFqgBvQw0N0hTDgcxCVenAQ4GTUvToJ9uH7L0NK_BNDQ.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "distrust": [
+          "test-2"
+        ]
+      },
+      "signedBy": "test-1"
+    },
+    {
+      "name": "stop trusting a key no one trusts: left out",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiZGlzdHJ1c3QiOlsidGVzdC05Il19Gppn6hzRjXMW0awgQfvsGfBsg-ZrKgo1sjkQ1nrnYRNKGDfo3Ez1FiXdzsGGRiyiQx2URVMPdNbIfsSfGinlDg.eyJraWQiOiJ0ZXN0LTIifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "distrust": [
+          "test-9"
+        ]
+      },
+      "signedBy": "test-2"
+    },
+    {
+      "name": "stop trusting both older keys, signed with a third",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiZGlzdHJ1c3QiOlsidGVzdC0xIiwidGVzdC0yIl19eMvD8Cxyefdue0G2JZG9DBaxTkhA7GMM4iNMx9ZUbpqun14jKKZm6rBDLNe-SvDTptKpIjS8CtLZQ-F7vS39Bw.eyJraWQiOiJ0ZXN0LTMifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "distrust": [
+          "test-1",
+          "test-2"
+        ]
+      },
+      "signedBy": "test-3",
+      "distrusts": [
+        "test-1",
+        "test-2"
+      ]
+    },
+    {
+      "name": "a list at its limits: 16 IDs, one of 64 characters",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiZGlzdHJ1c3QiOlsidGVzdC0xIiwicmV0aXJlZC0xIiwicmV0aXJlZC0yIiwicmV0aXJlZC0zIiwicmV0aXJlZC00IiwicmV0aXJlZC01IiwicmV0aXJlZC02IiwicmV0aXJlZC03IiwicmV0aXJlZC04IiwicmV0aXJlZC05IiwicmV0aXJlZC0xMCIsInJldGlyZWQtMTEiLCJyZXRpcmVkLTEyIiwicmV0aXJlZC0xMyIsInJldGlyZWQtMTQiLCJra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2tra2trIl190nlKEHpwLHD4A6KtaFBFKX5a06pTLpaHtdat4PV9Trnj_8kOjHt4JMzHhsu-MZRTp665t-fnHZ5cjSkKz8PaAw.eyJraWQiOiJ0ZXN0LTMifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "valid",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "distrust": [
+          "test-1",
+          "retired-1",
+          "retired-2",
+          "retired-3",
+          "retired-4",
+          "retired-5",
+          "retired-6",
+          "retired-7",
+          "retired-8",
+          "retired-9",
+          "retired-10",
+          "retired-11",
+          "retired-12",
+          "retired-13",
+          "retired-14",
+          "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+        ]
+      },
+      "signedBy": "test-3",
+      "distrusts": [
+        "test-1"
+      ]
+    },
+    {
+      "name": "a list of keys that aren't key IDs",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJ2YWxpZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIiwiZGlzdHJ1c3QiOlsidGVzdCAxIl19FwBuBn7GZ-nFNZYrpKHtMSJ4iXK_bt9GeirhcUfzHG8kB9n_jDGhOA-_bv-VvfoNvSm3Iz2PccbuAKT3iMRiBQ.eyJraWQiOiJ0ZXN0LTEifQ",
       "request": {
         "licenseId": "lic_valid",
         "serverId": "srv_vectorsvectorsvectorsvec",

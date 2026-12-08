@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 )
@@ -83,6 +84,63 @@ type Answer struct {
 	Time time.Time `json:"time"`
 	// Key is the new license key, with Renewed.
 	Key string `json:"key,omitempty"`
+	// Distrust are the IDs of signing keys servers stop trusting
+	// (FAYS-570): a server takes only those older than the key that signed
+	// the answer, as Distrusts says. At most MaxDistrust, each a key ID.
+	Distrust []string `json:"distrust,omitempty"`
+	// SignedBy is the ID of the trusted key that signed it, which
+	// DecodeAnswer sets from its footer. It isn't in the payload.
+	SignedBy string `json:"-"`
+}
+
+// MaxDistrust is how many key IDs an answer's Distrust may list.
+const MaxDistrust = 16
+
+// ErrDistrust is an answer's Distrust that isn't a list of key IDs: more
+// than MaxDistrust, or one that's empty, longer than 64, or has anything
+// but letters, digits, '.', '_' and '-'.
+var ErrDistrust = errors.New("licensekey: the answer's keys to stop trusting aren't key IDs")
+
+func checkDistrust(ids []string) error {
+	if len(ids) > MaxDistrust {
+		return ErrDistrust
+	}
+	for _, id := range ids {
+		if id == "" || len(id) > 64 || strings.ContainsFunc(id, func(r rune) bool { return !isKeyIDRune(r) }) {
+			return ErrDistrust
+		}
+	}
+	return nil
+}
+
+// isKeyIDRune says whether a key ID may have r: a letter, a digit, '.', '_'
+// or '-'.
+func isKeyIDRune(r rune) bool {
+	return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '.' || r == '_' || r == '-'
+}
+
+// Distrusts is what a server takes from a's Distrust: the keys older than
+// the one that signed a, by their order in trusted, the server's keys
+// oldest first, as a build lists them, current then next (decided by the
+// user on 2026-12-08). So a stolen older key can't make servers stop
+// trusting a newer one. Keys trusted doesn't have, the signer's own and
+// newer ones are left out, as is a repeat.
+func (a Answer) Distrusts(trusted []PublicKey) []string {
+	signer := -1
+	for i, k := range trusted {
+		if k.ID == a.SignedBy {
+			signer = i
+		}
+	}
+	var out []string
+	for _, id := range a.Distrust {
+		for _, k := range trusted[:max(signer, 0)] {
+			if k.ID == id && !slices.Contains(out, id) {
+				out = append(out, id)
+			}
+		}
+	}
+	return out
 }
 
 // Why an answer isn't taken, beside ErrMalformed, ErrUnknownKey,
@@ -126,8 +184,12 @@ func ofAnswer(err error) error {
 // answerPurpose is an answer's implicit assertion.
 var answerPurpose = []byte("fayse license check answer")
 
-// EncodeAnswer signs a as an answer. Its Version is AnswerVersion.
+// EncodeAnswer signs a as an answer. Its Version is AnswerVersion. A
+// Distrust that isn't a list of key IDs is ErrDistrust.
 func EncodeAnswer(a Answer, s Signer) (string, error) {
+	if err := checkDistrust(a.Distrust); err != nil {
+		return "", err
+	}
 	a.Version = AnswerVersion
 	payload, err := json.Marshal(a)
 	if err != nil {
@@ -147,7 +209,7 @@ func EncodeAnswerRaw(payload []byte, s Signer) (string, error) {
 // returns what it says. It doesn't check it against the request, or its
 // time: Check does.
 func DecodeAnswer(answer string, trusted []PublicKey) (Answer, error) {
-	payload, err := verify(strings.TrimSpace(answer), trusted, answerPurpose)
+	payload, signedBy, err := verify(strings.TrimSpace(answer), trusted, answerPurpose)
 	if err != nil {
 		return Answer{}, ofAnswer(err)
 	}
@@ -160,9 +222,10 @@ func DecodeAnswer(answer string, trusted []PublicKey) (Answer, error) {
 		return Answer{}, ofAnswer(ErrNewerFormat)
 	}
 	if a.Version < 1 || a.Status == "" || a.License == "" || a.Server == "" || a.Nonce == "" || a.Time.IsZero() ||
-		(a.Status == Renewed && a.Key == "") {
+		(a.Status == Renewed && a.Key == "") || checkDistrust(a.Distrust) != nil {
 		return Answer{}, ofAnswer(ErrMalformed)
 	}
+	a.SignedBy = signedBy
 	return a, nil
 }
 

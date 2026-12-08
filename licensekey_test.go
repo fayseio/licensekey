@@ -21,7 +21,7 @@ func TestAKeyCarriesItsLicenseAndItsSignersID(t *testing.T) {
 		t.Fatal(err)
 	}
 	got, err := licensekey.Decode("  "+key+"\n", testkeys.Public())
-	l.Version = licensekey.Version
+	l.Version, l.SignedBy = licensekey.Version, testkeys.Current.ID
 	if err != nil || got != l {
 		t.Errorf("decoded %+v, %v; want %+v", got, err, l)
 	}

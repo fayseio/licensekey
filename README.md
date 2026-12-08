@@ -80,6 +80,14 @@ The license check is how a Pro server, unless its key is `offline`, confirms its
 - `DecodeAnswer` verifies it, and returns an `Answer`: its `Status` is `valid`, `renewed` (with a fresh `Key`) or `revoked`. A status this version doesn't know is returned as it is, so a later one isn't refused; a server can't act on it, so it counts it as a check that failed, never as a license that holds;
 - `Answer.Check` then makes sure it answers this request: the same nonce, server and license, and a time within five minutes (`MaxAge`) of the server's clock. Otherwise it returns `ErrWrongNonce`, `ErrWrongServer`, `ErrWrongLicense` or `ErrStale`.
 
+### Signing keys to stop trusting
+
+An answer can list signing keys servers should stop trusting, in `Distrust`, as their IDs: up to `MaxDistrust` (16), each 1 to 64 letters, digits, `.`, `_` and `-`. A key whose ID is anything else can't be listed. `EncodeAnswer` refuses any other list with `ErrDistrust`, and `DecodeAnswer` with `ErrMalformed`.
+
+A server doesn't take the list as it is. `Answer.Distrusts(trusted)` returns only the keys **older than the one that signed the answer**, by their order in `trusted`, oldest first: the current key, then the next. So whoever stole the current key can't make servers stop trusting the next one, while answers signed with the next key can retire the current one. Keys the server doesn't trust, the signer's own, and newer ones are left out.
+
+`Decode` and `DecodeAnswer` say which trusted key signed a key or an answer, in `SignedBy`, so a server can tell a key signed by a key it stopped trusting.
+
 An answer's errors speak of the answer, not of a key, so `ErrMalformed`, `ErrUnknownKey`, `ErrSignature`, `ErrNewerFormat` and `ErrWrongServer` come wrapped: test for them with `errors.Is`, not `==`.
 
 ## The format doesn't break
@@ -96,9 +104,9 @@ An answer's format grows the same way.
 
 - **`testkeys`** holds two keys for tests and development servers, `testkeys.Current` (`test-1`) and `testkeys.Next` (`test-2`). They're made from fixed seeds, so their private halves are public. A release build of Fayse trusts neither.
 - **`testdata/vectors.json`** has keys and answers this package made, and what a verifier must make of each. An implementation in another language can check itself against it:
-    - `keys`: the trusted public keys, by ID, in hex;
-    - `cases`: a key, the server and time to check it at, and either the license it grants or the error it gets;
-    - `answers`: an answer, the request and time to check it against, and either what it says or the error it gets.
+    - `keys`: the trusted public keys, by ID, in hex: the two test keys and a third, `test-3`, newer than both, which only the vectors use; and `order`, their IDs oldest first, which an answer's `distrust` list is read against;
+    - `cases`: a key, the server and time to check it at, and either the license it grants, with the key that signed it (`signedBy`), or the error it gets;
+    - `answers`: an answer, the request and time to check it against, and either what it says, with the key that signed it and the keys to stop trusting that a server takes from it (`distrusts`), or the error it gets.
 
   The errors are named `malformed`, `unknown-key`, `signature`, `newer-format`, `wrong-server`, `expired`, `wrong-nonce`, `wrong-license` and `stale`.
 
