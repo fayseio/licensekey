@@ -1,6 +1,7 @@
 // Package licensekey is the one definition of a Fayse license key (ADR
 // 0006, decision 5; FAYS-108), shared by fayse-server, which verifies keys,
-// and the website, which issues them.
+// and the website, which issues them, and of the license check's request and
+// signed answer (check.go; FAYS-565).
 //
 // A key is a PASETO v4.public token (decided by the user on 2026-11-12): a
 // versioned JSON payload, signed with Ed25519, and a footer naming the
@@ -43,7 +44,7 @@ const header = "v4.public."
 type License struct {
 	// Version is the payload's major version.
 	Version int `json:"v"`
-	// ID is the license's, which the monthly check and support use.
+	// ID is the license's, which the license check and support use.
 	ID string `json:"id"`
 	// Licensee is who bought it, as the License tab shows.
 	Licensee string `json:"licensee"`
@@ -121,23 +122,30 @@ func Encode(l License, s Signer) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	return encode(payload, s)
+	return EncodeRaw(payload, s)
 }
 
 // EncodeRaw signs a payload as it's written, with no check of what it says:
 // for test vectors of keys this version wouldn't make, as one with a field
 // it doesn't know.
 func EncodeRaw(payload []byte, s Signer) (string, error) {
-	return encode(payload, s)
+	token, err := sign(payload, s, nil)
+	if err != nil {
+		return "", err
+	}
+	return Prefix + token, nil
 }
 
-// encode signs a payload as it is.
-func encode(payload []byte, s Signer) (string, error) {
+// sign signs a payload as it is, as a PASETO v4.public token: implicit is
+// the implicit assertion, which is signed but not written, and binds the
+// token to what it's for. A license key has none; a check's answer has its
+// own (check.go).
+func sign(payload []byte, s Signer, implicit []byte) (string, error) {
 	f, err := json.Marshal(footer{KeyID: s.KeyID()})
 	if err != nil {
 		return "", err
 	}
-	sig, err := s.Sign(pae([]byte(header), payload, f, nil))
+	sig, err := s.Sign(pae([]byte(header), payload, f, implicit))
 	if err != nil {
 		return "", fmt.Errorf("licensekey: signing: %w", err)
 	}
@@ -145,33 +153,32 @@ func encode(payload []byte, s Signer) (string, error) {
 		return "", fmt.Errorf("licensekey: signing gave %d bytes, not an Ed25519 signature", len(sig))
 	}
 	b64 := base64.RawURLEncoding
-	return Prefix + header + b64.EncodeToString(append(payload, sig...)) + "." + b64.EncodeToString(f), nil
+	return header + b64.EncodeToString(append(payload, sig...)) + "." + b64.EncodeToString(f), nil
 }
 
-// Decode verifies a key against the keys a server trusts, and returns what
-// it grants. It doesn't check the server or the dates: Check does.
-func Decode(key string, trusted []PublicKey) (License, error) {
-	token := strings.TrimPrefix(strings.TrimSpace(key), Prefix)
+// verify checks a token's signature, by one of the trusted keys and with
+// the implicit assertion it was signed with, and returns its payload.
+func verify(token string, trusted []PublicKey, implicit []byte) ([]byte, error) {
 	rest, ok := strings.CutPrefix(token, header)
 	if !ok {
-		return License{}, ErrMalformed
+		return nil, ErrMalformed
 	}
 	body, rawFooter, ok := strings.Cut(rest, ".")
 	if !ok {
-		return License{}, ErrMalformed
+		return nil, ErrMalformed
 	}
 	b64 := base64.RawURLEncoding
 	signed, err := b64.DecodeString(body)
 	if err != nil || len(signed) <= ed25519.SignatureSize {
-		return License{}, ErrMalformed
+		return nil, ErrMalformed
 	}
 	f, err := b64.DecodeString(rawFooter)
 	if err != nil {
-		return License{}, ErrMalformed
+		return nil, ErrMalformed
 	}
 	var foot footer
 	if err := json.Unmarshal(f, &foot); err != nil || foot.KeyID == "" {
-		return License{}, ErrMalformed
+		return nil, ErrMalformed
 	}
 	var pub ed25519.PublicKey
 	for _, k := range trusted {
@@ -180,11 +187,21 @@ func Decode(key string, trusted []PublicKey) (License, error) {
 		}
 	}
 	if len(pub) != ed25519.PublicKeySize {
-		return License{}, ErrUnknownKey
+		return nil, ErrUnknownKey
 	}
 	payload, sig := signed[:len(signed)-ed25519.SignatureSize], signed[len(signed)-ed25519.SignatureSize:]
-	if !ed25519.Verify(pub, pae([]byte(header), payload, f, nil), sig) {
-		return License{}, ErrSignature
+	if !ed25519.Verify(pub, pae([]byte(header), payload, f, implicit), sig) {
+		return nil, ErrSignature
+	}
+	return payload, nil
+}
+
+// Decode verifies a key against the keys a server trusts, and returns what
+// it grants. It doesn't check the server or the dates: Check does.
+func Decode(key string, trusted []PublicKey) (License, error) {
+	payload, err := verify(strings.TrimPrefix(strings.TrimSpace(key), Prefix), trusted, nil)
+	if err != nil {
+		return License{}, err
 	}
 	var l License
 	// Fields it doesn't know are ignored: a later key may carry more.
