@@ -11,7 +11,7 @@ GOLANGCI_LINT_VERSION := v2.15.0
 RUN := $(if $(shell command -v go 2>/dev/null),,docker/bin/golang)
 
 .DEFAULT_GOAL := help
-.PHONY: help check fmt fmt-check tidy-check vet lint test vectors
+.PHONY: help check fmt fmt-check tidy-check vet lint test coverage vectors
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -37,6 +37,13 @@ lint:
 
 test:
 	$(RUN) go test ./...
+
+# coverage/go.out, which SonarQube reads (.github/workflows/sonarqube.yml).
+# Every package's code counts whichever package's tests run it: testkeys has
+# no tests of its own, and the root package's run all of it.
+coverage: ## Write the tests' coverage, for SonarQube
+	mkdir -p coverage
+	$(RUN) go test -coverpkg=./... -coverprofile=coverage/go.out ./...
 
 # testdata/vectors.json, written again from the package. Only for a change
 # to the format, which keys already sold must survive (ADR 0031).
