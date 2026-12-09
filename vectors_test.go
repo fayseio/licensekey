@@ -37,6 +37,17 @@ type vectors struct {
 	Cases []vector `json:"cases"`
 	// Answers are the license check's (FAYS-565).
 	Answers []answerVector `json:"answers"`
+	// Proofs are its requests' proofs (FAYS-572).
+	Proofs []proofVector `json:"proofs"`
+}
+
+// proofVector is a check's request, with its proof, and whether a website
+// that holds Key must take the proof.
+type proofVector struct {
+	Name    string                  `json:"name"`
+	Key     string                  `json:"key"`
+	Request licensekey.CheckRequest `json:"request"`
+	Proven  bool                    `json:"proven"`
 }
 
 // answerVector is a check's answer, and what a server must make of it.
@@ -56,6 +67,10 @@ type answerVector struct {
 	// the keys a verifier stops trusting from its list (FAYS-570).
 	SignedBy  string   `json:"signedBy,omitempty"`
 	Distrusts []string `json:"distrusts,omitempty"`
+	// With is the key a sealed renewal is opened with, and Fresh the key it
+	// opens to, or "sealed" when it doesn't open (FAYS-572).
+	With  string `json:"with,omitempty"`
+	Fresh string `json:"fresh,omitempty"`
 }
 
 type vector struct {
@@ -76,6 +91,7 @@ var errorNames = map[error]string{
 	licensekey.ErrMalformed: "malformed", licensekey.ErrUnknownKey: "unknown-key", licensekey.ErrSignature: "signature",
 	licensekey.ErrNewerFormat: "newer-format", licensekey.ErrExpired: "expired", licensekey.ErrWrongServer: "wrong-server",
 	licensekey.ErrWrongNonce: "wrong-nonce", licensekey.ErrWrongLicense: "wrong-license", licensekey.ErrStale: "stale",
+	licensekey.ErrSealed: "sealed",
 }
 
 func nameOf(err error) string {
@@ -148,6 +164,7 @@ func makeVectors(t *testing.T) vectors {
 	offline.Offline = true
 
 	answers := makeAnswers(t, valid)
+	proofs := makeProofs(valid, enc(license("lic_valid"), testkeys.Next))
 
 	keys, order := map[string]string{}, []string{}
 	for _, k := range trustedThree() {
@@ -173,7 +190,36 @@ func makeVectors(t *testing.T) vectors {
 		at("a newer major version", rawKey(t, `{"v":2,"id":"lic_v2","server":"`+server+`","expires":"2027-12-01T00:00:00Z"}`, testkeys.Current), server, "newer-format"),
 		at("not a key", "FYS-PRO-hello", server, "malformed"),
 		at("a check's answer given as a key", licensekey.Prefix+answers[0].Answer, server, "signature"),
-	}, Answers: answers}
+	}, Answers: answers, Proofs: proofs}
+}
+
+// makeProofs makes requests' proofs (FAYS-572), made with valid unless the
+// vector says another key made them, and checked with valid.
+func makeProofs(valid, other string) []proofVector {
+	proven := func(key string, change func(*licensekey.CheckRequest)) licensekey.CheckRequest {
+		r := withInstall()
+		r.Proof = r.Prove(key)
+		if change != nil {
+			change(&r)
+		}
+		return r
+	}
+	at := func(name, key string, r licensekey.CheckRequest, want bool) proofVector {
+		return proofVector{Name: name, Key: key, Request: r, Proven: want}
+	}
+	return []proofVector{
+		at("made with the key", valid, proven(valid, nil), true),
+		at("checked with the key's token, whitespace around it", " "+strings.TrimPrefix(valid, licensekey.Prefix)+"\n", proven(valid, nil), true),
+		at("checked with the key written with a line break in it", broken(valid), proven(valid, nil), true),
+		at("made with another key of the license", valid, proven(other, nil), false),
+		at("for another license", valid, proven(valid, func(r *licensekey.CheckRequest) { r.License = "lic_another" }), false),
+		at("for another server", valid, proven(valid, func(r *licensekey.CheckRequest) { r.Server = "srv_anotheranotheranotheran" }), false),
+		at("for another install", valid, proven(valid, func(r *licensekey.CheckRequest) { r.Install = "ins_anotheranotheranotheran" }), false),
+		at("for another nonce", valid, proven(valid, func(r *licensekey.CheckRequest) { r.Nonce = "YW5vdGhlci1yZXF1ZXN0" }), false),
+		at("no proof", valid, withInstall(), false),
+		at("not base64url", valid, proven(valid, func(r *licensekey.CheckRequest) { r.Proof = "not a proof!" }), false),
+		at("checked with what isn't a key, the proof made with it", "", proven("", nil), false),
+	}
 }
 
 // makeAnswers makes the check's answers, to checkRequest(), for lic_valid,
@@ -197,6 +243,21 @@ func makeAnswers(t *testing.T, valid string) []answerVector {
 	validAnswer := enc(says(licensekey.Valid), testkeys.Current)
 	fields := `"license":"lic_valid","server":"` + server + `","nonce":"` + req.Nonce + `","time":"2027-03-01T00:00:00Z"`
 	soon := answered.Add(time.Minute)
+	fresh, err := licensekey.Encode(license("lic_valid"), testkeys.Next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// sealed is a renewal to withInstall(), its fresh key sealed with valid,
+	// opened with with, to opens.
+	sealed := func(name, with, opens string) answerVector {
+		a := says(licensekey.Renewed)
+		if a.Sealed, err = licensekey.SealWithNonce(withInstall(), fresh, valid, []byte("fixed nonce!")); err != nil {
+			t.Fatal(err)
+		}
+		v := at(name, enc(a, testkeys.Current), withInstall(), soon, "")
+		v.With, v.Fresh = with, opens
+		return v
+	}
 
 	return []answerVector{
 		at("valid", validAnswer, req, soon, ""),
@@ -230,6 +291,10 @@ func makeAnswers(t *testing.T, valid string) []answerVector {
 		at("stop trusting both older keys, signed with a third", enc(distrusting(testkeys.Current.ID, testkeys.Next.ID), third()), req, soon, ""),
 		at("a list at its limits: 16 IDs, one of 64 characters", enc(distrusting(atItsLimits()...), third()), req, soon, ""),
 		at("a list of keys that aren't key IDs", raw(`{"v":1,"status":"valid",`+fields+`,"distrust":["test 1"]}`), req, soon, "malformed"),
+		// A renewed key sealed for its request, with the key the request was
+		// proven with (FAYS-572): it opens with that key alone.
+		sealed("renewed, with its key sealed", valid, fresh),
+		sealed("renewed, its sealed key opened with another key", fresh, "sealed"),
 	}
 }
 
@@ -262,8 +327,20 @@ func check(t *testing.T, v vectors) {
 		}
 		trusted = append(trusted, licensekey.PublicKey{ID: id, Key: k})
 	}
-	for i := range v.Cases {
-		c := &v.Cases[i]
+	checkKeys(t, v.Cases, trusted)
+	checkAnswers(t, v.Answers, trusted)
+	for _, c := range v.Proofs {
+		if got := c.Request.ProvenBy(c.Key); got != c.Proven {
+			t.Errorf("proof %s: proven %v, want %v", c.Name, got, c.Proven)
+		}
+	}
+}
+
+// checkKeys is what a verifier makes of each key.
+func checkKeys(t *testing.T, cases []vector, trusted []licensekey.PublicKey) {
+	t.Helper()
+	for i := range cases {
+		c := &cases[i]
 		l, err := licensekey.Decode(c.Key, trusted)
 		if err == nil {
 			err = l.Check(c.Server, c.Now)
@@ -275,8 +352,14 @@ func check(t *testing.T, v vectors) {
 			c.License, c.SignedBy = &l, l.SignedBy
 		}
 	}
-	for i := range v.Answers {
-		c := &v.Answers[i]
+}
+
+// checkAnswers is what a server makes of each answer, and of a sealed
+// renewal's key.
+func checkAnswers(t *testing.T, answers []answerVector, trusted []licensekey.PublicKey) {
+	t.Helper()
+	for i := range answers {
+		c := &answers[i]
 		a, err := licensekey.DecodeAnswer(c.Answer, trusted)
 		if err == nil {
 			err = a.Check(c.Request, c.Now)
@@ -287,7 +370,24 @@ func check(t *testing.T, v vectors) {
 		if err == nil {
 			c.Result, c.SignedBy, c.Distrusts = &a, a.SignedBy, a.Distrusts(trusted)
 		}
+		if err == nil && c.With != "" {
+			checkSealed(t, c, a)
+		}
 	}
+}
+
+// checkSealed opens a sealed renewal's key with the vector's key, as a
+// server does, and checks what it opens to.
+func checkSealed(t *testing.T, c *answerVector, a licensekey.Answer) {
+	t.Helper()
+	fresh, err := a.FreshKey(c.Request, c.With)
+	if err != nil {
+		fresh = nameOf(err)
+	}
+	if c.Fresh != "" && fresh != c.Fresh {
+		t.Errorf("answer %s: opens to %q, want %q", c.Name, fresh, c.Fresh)
+	}
+	c.Fresh = fresh
 }
 
 func TestVectors(t *testing.T) {
@@ -312,6 +412,7 @@ func TestVectors(t *testing.T) {
 				c.Name, c.Result, c.SignedBy, c.Distrusts, f.Result, f.SignedBy, f.Distrusts)
 		}
 	}
+
 	isWhatThePackageMakes(t, v)
 }
 
@@ -368,9 +469,14 @@ func readVectors(t *testing.T, path string) vectors {
 func isWhatThePackageMakes(t *testing.T, v vectors) {
 	t.Helper()
 	made := makeVectors(t)
-	if len(made.Cases) != len(v.Cases) || len(made.Answers) != len(v.Answers) {
-		t.Fatalf("the file has %d cases and %d answers, the package makes %d and %d: run go test -run TestVectors -update",
-			len(v.Cases), len(v.Answers), len(made.Cases), len(made.Answers))
+	if len(made.Cases) != len(v.Cases) || len(made.Answers) != len(v.Answers) || len(made.Proofs) != len(v.Proofs) {
+		t.Fatalf("the file has %d cases, %d answers and %d proofs, the package makes %d, %d and %d: run go test -run TestVectors -update",
+			len(v.Cases), len(v.Answers), len(v.Proofs), len(made.Cases), len(made.Answers), len(made.Proofs))
+	}
+	for i := range made.Proofs {
+		if made.Proofs[i].Request != v.Proofs[i].Request {
+			t.Errorf("proof %s: the package makes another request than the file's: run go test -run TestVectors -update", made.Proofs[i].Name)
+		}
 	}
 	for i := range made.Cases {
 		if made.Cases[i].Key != v.Cases[i].Key {

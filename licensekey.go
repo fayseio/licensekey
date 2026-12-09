@@ -164,22 +164,9 @@ func sign(payload []byte, s Signer, implicit []byte) (string, error) {
 // the implicit assertion it was signed with, and returns its payload and
 // the ID of the key that signed it.
 func verify(token string, trusted []PublicKey, implicit []byte) ([]byte, string, error) {
-	rest, ok := strings.CutPrefix(token, header)
-	if !ok {
-		return nil, "", ErrMalformed
-	}
-	body, rawFooter, ok := strings.Cut(rest, ".")
-	if !ok {
-		return nil, "", ErrMalformed
-	}
-	b64 := base64.RawURLEncoding
-	signed, err := b64.DecodeString(body)
-	if err != nil || len(signed) <= ed25519.SignatureSize {
-		return nil, "", ErrMalformed
-	}
-	f, err := b64.DecodeString(rawFooter)
+	signed, f, err := parts(token)
 	if err != nil {
-		return nil, "", ErrMalformed
+		return nil, "", err
 	}
 	var foot footer
 	if err := json.Unmarshal(f, &foot); err != nil || foot.KeyID == "" {
@@ -201,10 +188,36 @@ func verify(token string, trusted []PublicKey, implicit []byte) ([]byte, string,
 	return payload, foot.KeyID, nil
 }
 
+// tokenOf is a key's token, as it's pasted or kept: without the whitespace
+// around it and its display prefix.
+func tokenOf(key string) string { return strings.TrimPrefix(strings.TrimSpace(key), Prefix) }
+
+// parts splits a token into what its body and its footer decode to: the
+// signed payload with its signature, and the footer.
+func parts(token string) (signed, footer []byte, err error) {
+	rest, ok := strings.CutPrefix(token, header)
+	if !ok {
+		return nil, nil, ErrMalformed
+	}
+	body, rawFooter, ok := strings.Cut(rest, ".")
+	if !ok {
+		return nil, nil, ErrMalformed
+	}
+	b64 := base64.RawURLEncoding
+	signed, err = b64.DecodeString(body)
+	if err != nil || len(signed) <= ed25519.SignatureSize {
+		return nil, nil, ErrMalformed
+	}
+	if footer, err = b64.DecodeString(rawFooter); err != nil {
+		return nil, nil, ErrMalformed
+	}
+	return signed, footer, nil
+}
+
 // Decode verifies a key against the keys a server trusts, and returns what
 // it grants. It doesn't check the server or the dates: Check does.
 func Decode(key string, trusted []PublicKey) (License, error) {
-	payload, signedBy, err := verify(strings.TrimPrefix(strings.TrimSpace(key), Prefix), trusted, nil)
+	payload, signedBy, err := verify(tokenOf(key), trusted, nil)
 	if err != nil {
 		return License{}, err
 	}
