@@ -21,6 +21,17 @@ func checkRequest() licensekey.CheckRequest {
 	return licensekey.CheckRequest{License: "lic_valid", Server: server, Version: "1.0.0", Nonce: "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"}
 }
 
+// install is the Install ID withInstall sends.
+const install = "ins_vectorsvectorsvectorsvec"
+
+// withInstall is checkRequest() from a server that sends its Install ID
+// (FAYS-571).
+func withInstall() licensekey.CheckRequest {
+	r := checkRequest()
+	r.Install = install
+	return r
+}
+
 // says is the website's answer to checkRequest(), at now.
 func says(status string) licensekey.Answer {
 	r := checkRequest()
@@ -61,7 +72,7 @@ func TestAnAnswerCarriesWhatTheCheckSaid(t *testing.T) {
 	}
 	renewed := says(licensekey.Renewed)
 	renewed.Key = key
-	for _, a := range []licensekey.Answer{says(licensekey.Valid), renewed, says(licensekey.Revoked)} {
+	for _, a := range []licensekey.Answer{says(licensekey.Valid), renewed, says(licensekey.Revoked), says(licensekey.Moved)} {
 		got, err := licensekey.DecodeAnswer(" "+encodeAnswer(t, a, testkeys.Current)+"\n", testkeys.Public())
 		a.Version, a.SignedBy = licensekey.AnswerVersion, testkeys.Current.ID
 		if err != nil || !reflect.DeepEqual(got, a) {
@@ -81,6 +92,8 @@ func TestTheCheckSpeaksTheADRsJSON(t *testing.T) {
 		want string
 	}{
 		{checkRequest(), `{"licenseId":"lic_valid","serverId":"` + server + `","version":"1.0.0","nonce":"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"}`},
+		// The Install ID, from FAYS-571 on (FAYS-155).
+		{withInstall(), `{"licenseId":"lic_valid","serverId":"` + server + `","version":"1.0.0","nonce":"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8","installId":"` + install + `"}`},
 		{licensekey.CheckResponse{Answer: "v4.public.x.y"}, `{"answer":"v4.public.x.y"}`},
 	} {
 		got, err := json.Marshal(tc.v)
@@ -167,9 +180,9 @@ func TestAnswersThatAreNotTaken(t *testing.T) {
 
 	// A status this version doesn't know is returned as it is, for the
 	// server to count as a failed check.
-	a, err := licensekey.DecodeAnswer(rawAnswer(t, `{"v":1,"status":"moved","license":"lic_valid","server":"`+server+
+	a, err := licensekey.DecodeAnswer(rawAnswer(t, `{"v":1,"status":"paused","license":"lic_valid","server":"`+server+
 		`","nonce":"n","time":"2027-03-01T00:00:00Z","installId":"ins_1"}`), testkeys.Public())
-	if err != nil || a.Status != "moved" {
+	if err != nil || a.Status != "paused" {
 		t.Errorf("a later status: %+v, %v", a, err)
 	}
 }

@@ -203,7 +203,11 @@ func makeAnswers(t *testing.T, valid string) []answerVector {
 		at("renewed, with a new key", enc(renewed, testkeys.Current), req, soon, ""),
 		at("revoked", enc(says(licensekey.Revoked), testkeys.Current), req, soon, ""),
 		at("signed with the next key", enc(says(licensekey.Valid), testkeys.Next), req, soon, ""),
-		at("a status this version doesn't know, returned as it is", raw(`{"v":1,"status":"moved",`+fields+`}`), req, soon, ""),
+		// The same answer as the vector of a status this version didn't know
+		// was before FAYS-571, by its token.
+		at("moved, with no key", enc(says(licensekey.Moved), testkeys.Current), req, soon, ""),
+		at("moved, to a request with an Install ID", enc(says(licensekey.Moved), testkeys.Current), withInstall(), soon, ""),
+		at("a status this version doesn't know, returned as it is", raw(`{"v":1,"status":"paused",`+fields+`}`), req, soon, ""),
 		at("a field this version doesn't know", raw(`{"v":1,"status":"valid",`+fields+`,"installId":"ins_1"}`), req, soon, ""),
 		at("the clocks 5 minutes apart", validAnswer, req, answered.Add(licensekey.MaxAge), ""),
 		at("answered 6 minutes ago", validAnswer, req, answered.Add(6*time.Minute), "stale"),

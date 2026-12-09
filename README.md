@@ -74,10 +74,10 @@ func main() {
 
 ## The license check
 
-The license check is how a Pro server, unless its key is `offline`, confirms its license with Fayse's website. It sends a `CheckRequest`, as JSON, to `POST /v1/check`: its license's ID, its Server ID, its Fayse version and a nonce from `NewNonce`. The answer, in a `CheckResponse`, is a token signed by the same key that signs licenses:
+The license check is how a Pro server, unless its key is `offline`, confirms its license with Fayse's website. It sends a `CheckRequest`, as JSON, to `POST /v1/check`: its license's ID, its Server ID, its Fayse version, a nonce from `NewNonce`, and its Install ID, which is its own and isn't in its backups, so two servers restored from one backup share a Server ID but not an Install ID. A server that doesn't send one leaves `installId` out. The answer, in a `CheckResponse`, is a token signed by the same key that signs licenses:
 
 - it's a PASETO `v4.public` token too, without a prefix, and signed with an implicit assertion of its own, so a key can't be passed off as an answer, nor an answer as a key;
-- `DecodeAnswer` verifies it, and returns an `Answer`: its `Status` is `valid`, `renewed` (with a fresh `Key`) or `revoked`. A status this version doesn't know is returned as it is, so a later one isn't refused; a server can't act on it, so it counts it as a check that failed, never as a license that holds;
+- `DecodeAnswer` verifies it, and returns an `Answer`: its `Status` is `valid`, `renewed` (with a fresh `Key`), `revoked`, or `moved`: the license holds, but another install of the same Server ID has it now. A status this version doesn't know is returned as it is, so a later one isn't refused; a server can't act on it, so it counts it as a check that failed, never as a license that holds;
 - `Answer.Check` then makes sure it answers this request: the same nonce, server and license, and a time within five minutes (`MaxAge`) of the server's clock. Otherwise it returns `ErrWrongNonce`, `ErrWrongServer`, `ErrWrongLicense` or `ErrStale`.
 
 ### Signing keys to stop trusting

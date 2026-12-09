@@ -31,6 +31,11 @@ type CheckRequest struct {
 	Version string `json:"version"`
 	// Nonce is new for each request (NewNonce), and the answer must carry it.
 	Nonce string `json:"nonce"`
+	// Install is the Install ID of the server asking (FAYS-571): its own,
+	// kept out of its backups, so two servers restored from one backup share
+	// a Server ID but not an Install ID. Empty from a server older than it,
+	// and then left out of the JSON.
+	Install string `json:"installId,omitempty"`
 }
 
 // CheckResponse is what the check sends back, as JSON: the signed answer.
@@ -66,15 +71,19 @@ const (
 	Renewed = "renewed"
 	// Revoked: the license is revoked, and Pro ends at once.
 	Revoked = "revoked"
+	// Moved: the license holds, but another install of the same Server ID
+	// has it now, as when a backup was restored onto a second server: the
+	// newest install keeps it (FAYS-571). No new key comes with it.
+	Moved = "moved"
 )
 
 // Answer is what the check says, once its signature is verified.
 type Answer struct {
 	// Version is the answer's major version.
 	Version int `json:"v"`
-	// Status is Valid, Renewed or Revoked. One this version doesn't know is
-	// returned as it is: the server can't act on it, so it counts as a check
-	// that failed.
+	// Status is Valid, Renewed, Revoked or Moved. One this version doesn't
+	// know is returned as it is: the server can't act on it, so it counts as
+	// a check that failed.
 	Status string `json:"status"`
 	// License, Server and Nonce are the request's.
 	License string `json:"license"`
