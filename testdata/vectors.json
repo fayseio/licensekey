@@ -261,7 +261,7 @@
       "signedBy": "test-2"
     },
     {
-      "name": "a status this version doesn't know, returned as it is",
+      "name": "moved, with no key",
       "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJtb3ZlZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn2pe1my3wg1ZGjSQwbJOv8SNQ3kWYnnHJyOOFjEr0Xed7AAY40ay79v3CZlvtfLjijQ2o-yQsowiaj4UNb2K8AP.eyJraWQiOiJ0ZXN0LTEifQ",
       "request": {
         "licenseId": "lic_valid",
@@ -274,6 +274,49 @@
       "result": {
         "v": 1,
         "status": "moved",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      },
+      "signedBy": "test-1"
+    },
+    {
+      "name": "moved, to a request with an Install ID",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJtb3ZlZCIsImxpY2Vuc2UiOiJsaWNfdmFsaWQiLCJzZXJ2ZXIiOiJzcnZfdmVjdG9yc3ZlY3RvcnN2ZWN0b3JzdmVjIiwibm9uY2UiOiJibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym04IiwidGltZSI6IjIwMjctMDMtMDFUMDA6MDA6MDBaIn2pe1my3wg1ZGjSQwbJOv8SNQ3kWYnnHJyOOFjEr0Xed7AAY40ay79v3CZlvtfLjijQ2o-yQsowiaj4UNb2K8AP.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "moved",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z"
+      },
+      "signedBy": "test-1"
+    },
+    {
+      "name": "a status this version doesn't know, returned as it is",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJwYXVzZWQiLCJsaWNlbnNlIjoibGljX3ZhbGlkIiwic2VydmVyIjoic3J2X3ZlY3RvcnN2ZWN0b3JzdmVjdG9yc3ZlYyIsIm5vbmNlIjoiYm05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOCIsInRpbWUiOiIyMDI3LTAzLTAxVDAwOjAwOjAwWiJ9niomK5E-IBBT6R-wNG4IgSXoheHGpOJSt2GnNArTVSAl4F3Fws1crfLUYYDVvO3aaif_GXXixW_izXacDxPIBw.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "paused",
         "license": "lic_valid",
         "server": "srv_vectorsvectorsvectorsvec",
         "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
