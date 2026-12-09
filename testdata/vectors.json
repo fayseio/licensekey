@@ -667,6 +667,199 @@
       },
       "now": "2027-03-01T00:01:00Z",
       "error": "malformed"
+    },
+    {
+      "name": "renewed, with its key sealed",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJyZW5ld2VkIiwibGljZW5zZSI6ImxpY192YWxpZCIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJub25jZSI6ImJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTgiLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJzZWFsZWQiOiJabWw0WldRZ2JtOXVZMlVoeGptNmdnR2t3SW9tU0FvRTJjN1FFenVldTN6YjdmS050aFB3NGVkQzBCWWd0U3NxdXNqWV80NVE1SGlfNHJfMUZERlRuZzAxMGg2OS11SXdfdU5ScF9kOFgteVpjWWFoLUNaNWczY2lwZXhqSS13Tk80QnpyS1hxVExpRzRUbjhCOTVPOUpITGpYWFExazVaZDFvM05ORDc1cXl1VFZxSHpIWnA3NU4zNk1RSmNwTWh3YnFsS0NUQzRMUjJjMzh6cnprXzFrRF95QWFPQkppVnVSemJJNDFlRUFzRTZqUmZkZ2R0T1BSWVBPanhoeXlLblc3TUpnSVJwVG9kd3BOYUlCT056RUotS3VVWDVTc1VxODgxX1hiYkxtaHZOd2xOb1dBNFNWWGpkM1FFU2pJRXA1U2RuS0NDQ1R0V0ozV05zc3dJMXJlWjVYN3VTY2kzRy14ak1Ka0poZmhuTFZjYUdEd2pyamN2MVpkbU85QXZaQ2dOUlNtOVNBRTM3N3hCWFlTeFV4MEFjY3ppamFYWjFMeDZhaG5aMzhlRTlyVFIwR19mMTFUb3hFNHBDTzlEWFZzdWVvTVZjWEZWZ09EQk1lM09QbkVINmJ4cXpnVnpuTnhYUjdYZzliYWVjeHBmNjNXeVpaejAydmhWa1lheVlCM25RYV83RW91b2JwMVMwZENJcTFBYTBsamUtVlRXdmZibmd2bjVtU0w4STlrdEd3LVpsQSJ97iEOfvEGUwZ3c6nlUGSw-ZuLNrCrduAKVe38mDaGtN2kLDQReqyX0eWLXSNLIN7q3ifhq-fz3BHdgTtAyW_vAw.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "renewed",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "sealed": "Zml4ZWQgbm9uY2Uhxjm6ggGkwIomSAoE2c7QEzueu3zb7fKNthPw4edC0BYgtSsqusjY_45Q5Hi_4r_1FDFTng010h69-uIw_uNRp_d8X-yZcYah-CZ5g3cipexjI-wNO4BzrKXqTLiG4Tn8B95O9JHLjXXQ1k5Zd1o3NND75qyuTVqHzHZp75N36MQJcpMhwbqlKCTC4LR2c38zrzk_1kD_yAaOBJiVuRzbI41eEAsE6jRfdgdtOPRYPOjxhyyKnW7MJgIRpTodwpNaIBONzEJ-KuUX5SsUq881_XbbLmhvNwlNoWA4SVXjd3QESjIEp5SdnKCCCTtWJ3WNsswI1reZ5X7uSci3G-xjMJkJhfhnLVcaGDwjrjcv1ZdmO9AvZCgNRSm9SAE377xBXYSxUx0AcczijaXZ1Lx6ahnZ38eE9rTR0G_f11ToxE4pCO9DXVsueoMVcXFVgODBMe3OPnEH6bxqzgVznNxXR7Xg9baecxpf63WyZZz02vhVkYayYB3nQa_7Eouobp1S0dCIq1Aa0lje-VTWvfbngvn5mSL8I9ktGw-ZlA"
+      },
+      "signedBy": "test-1",
+      "with": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "fresh": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlffe0LiY0X0QtjApq4utQsbySQ1n7VcwVR--PXEWX-EuH_s3nrV3pjrHvKZqlqAhqKUCVDTOgWs0ULDNHekRMSQk.eyJraWQiOiJ0ZXN0LTIifQ"
+    },
+    {
+      "name": "renewed, its sealed key opened with another key",
+      "answer": "v4.public.eyJ2IjoxLCJzdGF0dXMiOiJyZW5ld2VkIiwibGljZW5zZSI6ImxpY192YWxpZCIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJub25jZSI6ImJtOXVZMlV0Ym05dVkyVXRibTl1WTJVdGJtOXVZMlV0Ym05dVkyVXRibTgiLCJ0aW1lIjoiMjAyNy0wMy0wMVQwMDowMDowMFoiLCJzZWFsZWQiOiJabWw0WldRZ2JtOXVZMlVoeGptNmdnR2t3SW9tU0FvRTJjN1FFenVldTN6YjdmS050aFB3NGVkQzBCWWd0U3NxdXNqWV80NVE1SGlfNHJfMUZERlRuZzAxMGg2OS11SXdfdU5ScF9kOFgteVpjWWFoLUNaNWczY2lwZXhqSS13Tk80QnpyS1hxVExpRzRUbjhCOTVPOUpITGpYWFExazVaZDFvM05ORDc1cXl1VFZxSHpIWnA3NU4zNk1RSmNwTWh3YnFsS0NUQzRMUjJjMzh6cnprXzFrRF95QWFPQkppVnVSemJJNDFlRUFzRTZqUmZkZ2R0T1BSWVBPanhoeXlLblc3TUpnSVJwVG9kd3BOYUlCT056RUotS3VVWDVTc1VxODgxX1hiYkxtaHZOd2xOb1dBNFNWWGpkM1FFU2pJRXA1U2RuS0NDQ1R0V0ozV05zc3dJMXJlWjVYN3VTY2kzRy14ak1Ka0poZmhuTFZjYUdEd2pyamN2MVpkbU85QXZaQ2dOUlNtOVNBRTM3N3hCWFlTeFV4MEFjY3ppamFYWjFMeDZhaG5aMzhlRTlyVFIwR19mMTFUb3hFNHBDTzlEWFZzdWVvTVZjWEZWZ09EQk1lM09QbkVINmJ4cXpnVnpuTnhYUjdYZzliYWVjeHBmNjNXeVpaejAydmhWa1lheVlCM25RYV83RW91b2JwMVMwZENJcTFBYTBsamUtVlRXdmZibmd2bjVtU0w4STlrdEd3LVpsQSJ97iEOfvEGUwZ3c6nlUGSw-ZuLNrCrduAKVe38mDaGtN2kLDQReqyX0eWLXSNLIN7q3ifhq-fz3BHdgTtAyW_vAw.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec"
+      },
+      "now": "2027-03-01T00:01:00Z",
+      "error": "",
+      "result": {
+        "v": 1,
+        "status": "renewed",
+        "license": "lic_valid",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "time": "2027-03-01T00:00:00Z",
+        "sealed": "Zml4ZWQgbm9uY2Uhxjm6ggGkwIomSAoE2c7QEzueu3zb7fKNthPw4edC0BYgtSsqusjY_45Q5Hi_4r_1FDFTng010h69-uIw_uNRp_d8X-yZcYah-CZ5g3cipexjI-wNO4BzrKXqTLiG4Tn8B95O9JHLjXXQ1k5Zd1o3NND75qyuTVqHzHZp75N36MQJcpMhwbqlKCTC4LR2c38zrzk_1kD_yAaOBJiVuRzbI41eEAsE6jRfdgdtOPRYPOjxhyyKnW7MJgIRpTodwpNaIBONzEJ-KuUX5SsUq881_XbbLmhvNwlNoWA4SVXjd3QESjIEp5SdnKCCCTtWJ3WNsswI1reZ5X7uSci3G-xjMJkJhfhnLVcaGDwjrjcv1ZdmO9AvZCgNRSm9SAE377xBXYSxUx0AcczijaXZ1Lx6ahnZ38eE9rTR0G_f11ToxE4pCO9DXVsueoMVcXFVgODBMe3OPnEH6bxqzgVznNxXR7Xg9baecxpf63WyZZz02vhVkYayYB3nQa_7Eouobp1S0dCIq1Aa0lje-VTWvfbngvn5mSL8I9ktGw-ZlA"
+      },
+      "signedBy": "test-1",
+      "with": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlffe0LiY0X0QtjApq4utQsbySQ1n7VcwVR--PXEWX-EuH_s3nrV3pjrHvKZqlqAhqKUCVDTOgWs0ULDNHekRMSQk.eyJraWQiOiJ0ZXN0LTIifQ",
+      "fresh": "sealed"
+    }
+  ],
+  "proofs": [
+    {
+      "name": "made with the key",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": true
+    },
+    {
+      "name": "checked with the key's token, whitespace around it",
+      "key": " v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ\n",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": true
+    },
+    {
+      "name": "checked with the key written with a line break in it",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZC\r\nIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": true
+    },
+    {
+      "name": "made with another key of the license",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "-3w0E5umixCZedEGILsLhzyb7e8keEwG9IV90QId4UY"
+      },
+      "proven": false
+    },
+    {
+      "name": "for another license",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_another",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": false
+    },
+    {
+      "name": "for another server",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_anotheranotheranotheran",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": false
+    },
+    {
+      "name": "for another install",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_anotheranotheranotheran",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": false
+    },
+    {
+      "name": "for another nonce",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "YW5vdGhlci1yZXF1ZXN0",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "62PlVVZa2Ro9BFHbiCjHl8BfVFdRw3BZMXNFqaBPjrA"
+      },
+      "proven": false
+    },
+    {
+      "name": "no proof",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec"
+      },
+      "proven": false
+    },
+    {
+      "name": "not base64url",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY192YWxpZCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI3LTEyLTAxVDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlfb8ROoOxkC6iN1Oy8_zG42CyKtpGcYHhvVU3OpZgfWgGINK79AhYhfAz087KyXlMr3L_IxjS-rXyJDDk31_1Sgc.eyJraWQiOiJ0ZXN0LTEifQ",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec",
+        "proof": "not a proof!"
+      },
+      "proven": false
+    },
+    {
+      "name": "checked with what isn't a key, the proof made with it",
+      "key": "",
+      "request": {
+        "licenseId": "lic_valid",
+        "serverId": "srv_vectorsvectorsvectorsvec",
+        "version": "1.0.0",
+        "nonce": "bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8",
+        "installId": "ins_vectorsvectorsvectorsvec"
+      },
+      "proven": false
     }
   ]
 }

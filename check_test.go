@@ -1,6 +1,7 @@
 package licensekey_test
 
 import (
+	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -94,6 +95,8 @@ func TestTheCheckSpeaksTheADRsJSON(t *testing.T) {
 		{checkRequest(), `{"licenseId":"lic_valid","serverId":"` + server + `","version":"1.0.0","nonce":"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8"}`},
 		// The Install ID, from FAYS-571 on (FAYS-155).
 		{withInstall(), `{"licenseId":"lic_valid","serverId":"` + server + `","version":"1.0.0","nonce":"bm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm9uY2Utbm8","installId":"` + install + `"}`},
+		// The proof, from FAYS-572 on.
+		{licensekey.CheckRequest{License: "lic_valid", Server: server, Nonce: "n", Proof: "p"}, `{"licenseId":"lic_valid","serverId":"` + server + `","version":"","nonce":"n","proof":"p"}`},
 		{licensekey.CheckResponse{Answer: "v4.public.x.y"}, `{"answer":"v4.public.x.y"}`},
 	} {
 		got, err := json.Marshal(tc.v)
@@ -184,6 +187,128 @@ func TestAnswersThatAreNotTaken(t *testing.T) {
 		`","nonce":"n","time":"2027-03-01T00:00:00Z","installId":"ins_1"}`), testkeys.Public())
 	if err != nil || a.Status != "paused" {
 		t.Errorf("a later status: %+v, %v", a, err)
+	}
+}
+
+// A proof shows the request comes from a holder of the key, for that request
+// alone (FAYS-572, decided by the user on 2026-12-09): it doesn't match
+// another key, nor a request for another license, server, install or nonce.
+func TestAProofProvesTheKeyForItsRequestAlone(t *testing.T) {
+	key, err := licensekey.Encode(license("lic_valid"), testkeys.Current)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other, err := licensekey.Encode(license("lic_valid"), testkeys.Next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := withInstall()
+	r.Proof = r.Prove(key)
+	if !r.ProvenBy(key) || !r.ProvenBy(" "+strings.TrimPrefix(key, licensekey.Prefix)+"\n") || !r.ProvenBy(broken(key)) {
+		t.Fatalf("the key's own proof: %q", r.Proof)
+	}
+	// Decode takes a key written so, which proves as the same key.
+	if _, err := licensekey.Decode(broken(key), testkeys.Public()); err != nil {
+		t.Fatalf("Decode of a key with a line break in it: %v", err)
+	}
+	// What isn't shaped as a key's token proves nothing, and nothing proves it.
+	for _, notKey := range []string{"", "  ", licensekey.Prefix, "hello", "v4.public.short.e30"} {
+		if p := r.Prove(notKey); p != "" || r.ProvenBy(notKey) {
+			t.Errorf("%q: proof %q, or proven", notKey, p)
+		}
+	}
+	if len(r.Proof) != 43 {
+		t.Fatalf("the proof %q isn't an HMAC-SHA256 in base64url", r.Proof)
+	}
+	if r.ProvenBy(other) {
+		t.Error("another key proves it")
+	}
+	for name, change := range map[string]func(*licensekey.CheckRequest){
+		"another license": func(r *licensekey.CheckRequest) { r.License = "lic_another" },
+		"another server":  func(r *licensekey.CheckRequest) { r.Server = "srv_another" },
+		"another install": func(r *licensekey.CheckRequest) { r.Install = "ins_another" },
+		"no install":      func(r *licensekey.CheckRequest) { r.Install = "" },
+		"another nonce":   func(r *licensekey.CheckRequest) { r.Nonce = "YW5vdGhlcg" },
+		"no proof":        func(r *licensekey.CheckRequest) { r.Proof = "" },
+		"not base64url":   func(r *licensekey.CheckRequest) { r.Proof = "not a proof!" },
+	} {
+		changed := r
+		change(&changed)
+		if changed.ProvenBy(key) {
+			t.Errorf("%s: proven", name)
+		}
+	}
+}
+
+// broken is key as one pasted through an email might be: a line break in its
+// token, which Decode takes as the same key.
+func broken(key string) string {
+	i := len(licensekey.Prefix) + 40
+	return key[:i] + "\r\n" + key[i:]
+}
+
+// A renewed answer's key is sealed for its request, with the key the request
+// was proven with: a reader of the answer, or of a replayed request's, gets no
+// key (FAYS-572, decided by the user on 2026-12-09).
+func TestARenewedKeyIsSealedForItsRequest(t *testing.T) {
+	key, err := licensekey.Encode(license("lic_valid"), testkeys.Current)
+	if err != nil {
+		t.Fatal(err)
+	}
+	other, err := licensekey.Encode(license("lic_valid"), testkeys.Next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fresh, err := licensekey.Encode(license("lic_valid"), testkeys.Next)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r := withInstall()
+	sealed, err := r.Seal(fresh, key)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// What crosses the network holds neither key.
+	raw, err := base64.RawURLEncoding.DecodeString(sealed)
+	if err != nil || bytes.Contains(raw, []byte(fresh)) || bytes.Contains(raw, []byte(licensekey.Prefix)) ||
+		len(raw) != 12+len(fresh)+16 {
+		t.Fatalf("sealed %d bytes, %v", len(raw), err)
+	}
+	// Sealing with what isn't a key is refused (finding 6 of the second review).
+	if _, err := r.Seal(fresh, "hello"); !errors.Is(err, licensekey.ErrMalformed) {
+		t.Errorf("sealed with what isn't a key: %v", err)
+	}
+	if again, _ := r.Seal(fresh, key); again == sealed {
+		t.Error("two seals of one key are the same: the nonce isn't random")
+	}
+	a := says(licensekey.Renewed)
+	a.Sealed = sealed
+	got, err := licensekey.DecodeAnswer(encodeAnswer(t, a, testkeys.Current), testkeys.Public())
+	if err != nil || got.Key != "" {
+		t.Fatalf("a sealed renewal: %+v, %v", got, err)
+	}
+	for _, with := range []string{key, broken(key)} {
+		if opened, err := got.FreshKey(r, with); err != nil || opened != fresh {
+			t.Fatalf("opened %q, %v", opened, err)
+		}
+	}
+	for name, open := range map[string]func() (string, error){
+		"with another key":    func() (string, error) { return got.FreshKey(r, other) },
+		"with no key":         func() (string, error) { return got.FreshKey(r, "") },
+		"for another nonce":   func() (string, error) { o := r; o.Nonce = "YW5vdGhlcg"; return got.FreshKey(o, key) },
+		"for another install": func() (string, error) { o := r; o.Install = "ins_another"; return got.FreshKey(o, key) },
+		"tampered":            func() (string, error) { b := got; b.Sealed = tampered(b.Sealed); return b.FreshKey(r, key) },
+		"cut short":           func() (string, error) { b := got; b.Sealed = b.Sealed[:8]; return b.FreshKey(r, key) },
+	} {
+		if opened, err := open(); !errors.Is(err, licensekey.ErrSealed) || opened != "" {
+			t.Errorf("%s: %q, %v", name, opened, err)
+		}
+	}
+	// An answer that carries its key as it is, as before, still gives it.
+	plain := says(licensekey.Renewed)
+	plain.Key = fresh
+	if k, err := plain.FreshKey(r, ""); err != nil || k != fresh {
+		t.Errorf("a plain renewal: %q, %v", k, err)
 	}
 }
 

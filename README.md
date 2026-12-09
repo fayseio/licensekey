@@ -74,11 +74,19 @@ func main() {
 
 ## The license check
 
-The license check is how a Pro server, unless its key is `offline`, confirms its license with Fayse's website. It sends a `CheckRequest`, as JSON, to `POST /v1/check`: its license's ID, its Server ID, its Fayse version, a nonce from `NewNonce`, and its Install ID, which is its own and isn't in its backups, so two servers restored from one backup share a Server ID but not an Install ID. A server that doesn't send one leaves `installId` out. The answer, in a `CheckResponse`, is a token signed by the same key that signs licenses:
+The license check is how a Pro server, unless its key is `offline`, confirms its license with Fayse's website. It sends a `CheckRequest`, as JSON, to `POST /v1/check`: its license's ID, its Server ID, its Fayse version, a nonce from `NewNonce`, its Install ID, which is its own and isn't in its backups, so two servers restored from one backup share a Server ID but not an Install ID. A server that doesn't send one leaves `installId` out. It also proves it holds the license's key, below. The answer, in a `CheckResponse`, is a token signed by the same key that signs licenses:
 
 - it's a PASETO `v4.public` token too, without a prefix, and signed with an implicit assertion of its own, so a key can't be passed off as an answer, nor an answer as a key;
-- `DecodeAnswer` verifies it, and returns an `Answer`: its `Status` is `valid`, `renewed` (with a fresh `Key`), `revoked`, or `moved`: the license holds, but another install of the same Server ID has it now. A status this version doesn't know is returned as it is, so a later one isn't refused; a server can't act on it, so it counts it as a check that failed, never as a license that holds;
+- `DecodeAnswer` verifies it, and returns an `Answer`: its `Status` is `valid`, `renewed` (with a fresh key, sealed, below), `revoked`, or `moved`: the license holds, but another install of the same Server ID has it now. A status this version doesn't know is returned as it is, so a later one isn't refused; a server can't act on it, so it counts it as a check that failed, never as a license that holds;
 - `Answer.Check` then makes sure it answers this request: the same nonce, server and license, and a time within five minutes (`MaxAge`) of the server's clock. Otherwise it returns `ErrWrongNonce`, `ErrWrongServer`, `ErrWrongLicense` or `ErrStale`.
+
+### Proving the key, and sealing the fresh one
+
+Neither the server's key nor a renewed one crosses the network as it is, so whatever reads the traffic gets no key, from a request or an answer.
+
+- **A key's secret** is what its token's body decodes to, its payload and signature: the same however the key is written, as `Decode` takes it, with or without its display prefix and the whitespace around it, and with line breaks in its base64.
+- **The proof:** a request proves the server holds a key of the license in `proof`. `CheckRequest.Prove(key)` makes it, an HMAC-SHA256 keyed with the key's secret over PASETO's pre-authentication encoding of `fayse license check proof` and the request's license ID, Server ID, Install ID and nonce, in base64url. The website, which keeps the keys it issued, checks it with `CheckRequest.ProvenBy(key)`. It doesn't match another license, server, install, nonce or key, and the key can't be got back from it.
+- **The sealed key:** a renewed answer carries its fresh key in `sealed`, which `CheckRequest.Seal(fresh, key)` makes with the key the request was proven with: AES-256-GCM, keyed by HKDF-SHA256 with that key's secret and, as its info, the same encoding of `fayse license check sealed key` and the request's IDs and nonce, which is GCM's additional data too; a random 12-byte nonce, then the ciphertext and its tag, in base64url. `Answer.FreshKey(request, key)` opens it, or returns `key` from an answer that carries it as it is, as before; it opens with that key, for that request, alone, and is `ErrSealed` otherwise. A replayed request gets an answer it can't open.
 
 ### Signing keys to stop trusting
 
@@ -103,12 +111,13 @@ An answer's format grows the same way.
 ## Test keys and test vectors
 
 - **`testkeys`** holds two keys for tests and development servers, `testkeys.Current` (`test-1`) and `testkeys.Next` (`test-2`). They're made from fixed seeds, so their private halves are public. A release build of Fayse trusts neither.
-- **`testdata/vectors.json`** has keys and answers this package made, and what a verifier must make of each. An implementation in another language can check itself against it:
+- **`testdata/vectors.json`** has keys, answers and proofs this package made, and what a verifier must make of each. An implementation in another language can check itself against it:
     - `keys`: the trusted public keys, by ID, in hex: the two test keys and a third, `test-3`, newer than both, which only the vectors use; and `order`, their IDs oldest first, which an answer's `distrust` list is read against;
     - `cases`: a key, the server and time to check it at, and either the license it grants, with the key that signed it (`signedBy`), or the error it gets;
-    - `answers`: an answer, the request and time to check it against, and either what it says, with the key that signed it and the keys to stop trusting that a server takes from it (`distrusts`), or the error it gets.
+    - `answers`: an answer, the request and time to check it against, and either what it says, with the key that signed it and the keys to stop trusting that a server takes from it (`distrusts`), or the error it gets. A sealed renewal also has the key it's opened with (`with`) and what it opens to (`fresh`), a key or `sealed`;
+    - `proofs`: a request with its proof, the key it's checked with, and whether it's proven.
 
-  The errors are named `malformed`, `unknown-key`, `signature`, `newer-format`, `wrong-server`, `expired`, `wrong-nonce`, `wrong-license` and `stale`.
+  The errors are named `malformed`, `unknown-key`, `signature`, `newer-format`, `wrong-server`, `expired`, `wrong-nonce`, `wrong-license`, `stale` and `sealed`.
 
 ## License
 
