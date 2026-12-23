@@ -162,6 +162,9 @@ func makeVectors(t *testing.T) vectors {
 	expired.Expires = issued.AddDate(0, 1, 0)
 	offline := license("lic_offline")
 	offline.Offline = true
+	trial := license("lic_trial")
+	trial.Trial, trial.Expires = true, issued.AddDate(0, 0, 14)
+	trialKey := enc(trial, testkeys.Current)
 
 	answers := makeAnswers(t, valid)
 	proofs := makeProofs(valid, enc(license("lic_valid"), testkeys.Next))
@@ -190,6 +193,9 @@ func makeVectors(t *testing.T) vectors {
 		at("a newer major version", rawKey(t, `{"v":2,"id":"lic_v2","server":"`+server+`","expires":"2027-12-01T00:00:00Z"}`, testkeys.Current), server, "newer-format"),
 		at("not a key", "FYS-PRO-hello", server, "malformed"),
 		at("a check's answer given as a key", licensekey.Prefix+answers[0].Answer, server, "signature"),
+		// A trial's key (FAYS-617), on its last day and once it has ended.
+		{Name: "a trial, on its last day", Key: trialKey, Server: server, Now: trial.Expires.Add(-time.Second)},
+		{Name: "a trial that ended", Key: trialKey, Server: server, Now: trial.Expires, Error: "expired"},
 	}, Answers: answers, Proofs: proofs}
 }
 

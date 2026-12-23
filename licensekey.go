@@ -58,6 +58,11 @@ type License struct {
 	Expires time.Time `json:"expires"`
 	// Offline keys never check in (ADR 0006, decision 7).
 	Offline bool `json:"offline"`
+	// Trial keys are a trial's: once one expires, a server stops taking it at
+	// once, where a bought license lapses in stages (ADR 0006, decision 8;
+	// FAYS-617). A key that isn't one leaves it out, so it's written as it
+	// was before trials.
+	Trial bool `json:"trial,omitempty"`
 	// SignedBy is the ID of the trusted key that signed it, which Decode
 	// sets from its footer, so a server can tell a key signed by one it
 	// stopped trusting (FAYS-570). It isn't in the payload.
