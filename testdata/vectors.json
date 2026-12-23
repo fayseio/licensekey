@@ -172,6 +172,33 @@
       "server": "srv_vectorsvectorsvectorsvec",
       "now": "2027-03-01T00:00:00Z",
       "error": "signature"
+    },
+    {
+      "name": "a trial, on its last day",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY190cmlhbCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI2LTEyLTE1VDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlLCJ0cmlhbCI6dHJ1ZX23YSXKI_8tvNYvoz1kdqeE_UcbFwIDafwUhC2TniFxe6M5P86NDG64yloWBcMQ1lVil9HFBC9DnjlZyFnij2AN.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2026-12-14T23:59:59Z",
+      "error": "",
+      "license": {
+        "v": 1,
+        "id": "lic_trial",
+        "licensee": "Acme GmbH",
+        "edition": "pro",
+        "server": "srv_vectorsvectorsvectorsvec",
+        "support": "email",
+        "issued": "2026-12-01T00:00:00Z",
+        "expires": "2026-12-15T00:00:00Z",
+        "offline": false,
+        "trial": true
+      },
+      "signedBy": "test-1"
+    },
+    {
+      "name": "a trial that ended",
+      "key": "FYS-PRO-v4.public.eyJ2IjoxLCJpZCI6ImxpY190cmlhbCIsImxpY2Vuc2VlIjoiQWNtZSBHbWJIIiwiZWRpdGlvbiI6InBybyIsInNlcnZlciI6InNydl92ZWN0b3JzdmVjdG9yc3ZlY3RvcnN2ZWMiLCJzdXBwb3J0IjoiZW1haWwiLCJpc3N1ZWQiOiIyMDI2LTEyLTAxVDAwOjAwOjAwWiIsImV4cGlyZXMiOiIyMDI2LTEyLTE1VDAwOjAwOjAwWiIsIm9mZmxpbmUiOmZhbHNlLCJ0cmlhbCI6dHJ1ZX23YSXKI_8tvNYvoz1kdqeE_UcbFwIDafwUhC2TniFxe6M5P86NDG64yloWBcMQ1lVil9HFBC9DnjlZyFnij2AN.eyJraWQiOiJ0ZXN0LTEifQ",
+      "server": "srv_vectorsvectorsvectorsvec",
+      "now": "2026-12-15T00:00:00Z",
+      "error": "expired"
     }
   ],
   "answers": [

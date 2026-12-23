@@ -1,6 +1,7 @@
 package licensekey_test
 
 import (
+	"encoding/base64"
 	"errors"
 	"go/parser"
 	"go/token"
@@ -28,6 +29,30 @@ func TestAKeyCarriesItsLicenseAndItsSignersID(t *testing.T) {
 	// Only the key that signed it verifies it.
 	if _, err := licensekey.Decode(key, []licensekey.PublicKey{{ID: "test-1", Key: testkeys.Next.Public().Key}}); !errors.Is(err, licensekey.ErrSignature) {
 		t.Errorf("another key under its ID: %v", err)
+	}
+}
+
+// A key that isn't a trial's says nothing of trials, so it's the same key,
+// byte for byte, as before they were added (FAYS-617).
+func TestOnlyATrialsKeySaysItsOne(t *testing.T) {
+	for _, trial := range []bool{true, false} {
+		l := license("lic_trial")
+		l.Trial = trial
+		key, err := licensekey.Encode(l, testkeys.Current)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := licensekey.Decode(key, testkeys.Public()); err != nil || got.Trial != trial {
+			t.Errorf("a trial %v: decoded %+v, %v", trial, got, err)
+		}
+		body, _, _ := strings.Cut(strings.TrimPrefix(key, licensekey.Prefix+"v4.public."), ".")
+		payload, err := base64.RawURLEncoding.DecodeString(body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if says := strings.Contains(string(payload), `"trial"`); says != trial {
+			t.Errorf("a trial %v: the payload is %q", trial, payload)
+		}
 	}
 }
 

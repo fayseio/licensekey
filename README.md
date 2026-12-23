@@ -16,7 +16,7 @@ A key is a [PASETO](https://paseto.io) `v4.public` token, written after the pref
 FYS-PRO-v4.public.<payload and Ed25519 signature, base64url>.<footer, base64url>
 ```
 
-- **The payload** is JSON, signed with Ed25519: `v` (the format's major version), `id`, `licensee`, `edition`, `server` (the one Server ID the key works on), `support`, `issued`, `expires` and `offline` (a key that never checks in: see below).
+- **The payload** is JSON, signed with Ed25519: `v` (the format's major version), `id`, `licensee`, `edition`, `server` (the one Server ID the key works on), `support`, `issued`, `expires`, `offline` (a key that never checks in: see below) and, on a trial's key alone, `trial`: once it expires, a server stops taking it at once, where a bought license lapses in stages.
 - **The footer** names the key that signed it, as `{"kid":"…"}`, so a verifier knows which public key to check it with.
 - **The prefix** is only a hint for people. It says nothing about the edition: only a verified payload does. `Decode` takes a key with or without it, and ignores whitespace around it.
 
@@ -104,7 +104,7 @@ Keys are sold, so a key made today must verify with every later version of this 
 
 - a verifier ignores fields it doesn't know;
 - it refuses only a newer major version, with `ErrNewerFormat`;
-- a field a key doesn't carry gets its default: `edition` is `pro`, and `support` is `email`.
+- a field a key doesn't carry gets its default: `edition` is `pro`, `support` is `email`, and `offline` and `trial` are false.
 
 An answer's format grows the same way.
 
